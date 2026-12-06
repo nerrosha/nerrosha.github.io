@@ -81,7 +81,7 @@ a:focus-visible {
 
 .camp-ground {
   height: calc(20 * var(--pixel));
-  background: #735438 url("assets/ground.png") repeat-x center bottom / calc(96 * var(--pixel)) 100%;
+  background: #735438 url("assets/ground.png?v=2") repeat-x left bottom / calc(256 * var(--pixel)) 100%;
   image-rendering: pixelated;
 }
 
