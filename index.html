@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Daniil’s personal site. Projects include Y1 Sync, ClipForge AI, and a public learning log.">
+  <meta name="description" content="Daniil’s personal site and social links.">
   <meta name="theme-color" content="#f8f8f4">
   <meta property="og:title" content="Daniil — Personal Site">
-  <meta property="og:description" content="Music tools, desktop apps, and notes on learning to code.">
+  <meta property="og:description" content="Find Daniil online.">
   <meta property="og:type" content="website">
   <title>Daniil — Personal Site</title>
   <link rel="canonical" href="https://nerrosha.github.io/">
@@ -14,69 +14,29 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#links">Skip to links</a>
   <div class="page" id="top">
     <header class="header">
-      <a class="wordmark" href="#top" aria-label="Daniil, home"><span class="mark" aria-hidden="true">d</span><span>nerrosha</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#notes">Notes</a>
-        <a class="nav-github" href="https://github.com/nerrosha">GitHub</a>
-      </nav>
+      <a class="wordmark" href="#top" aria-label="Daniil, home">
+        <span class="mark" aria-hidden="true">d</span>
+        <span>nerrosha</span>
+      </a>
     </header>
 
-    <main id="main">
-      <section class="intro" aria-labelledby="name">
-        <h1 id="name">Daniil<span>.</span></h1>
-        <p>I’m learning to code by building desktop apps. So far, that’s taken me from organizing music on a pocket player to cutting long videos into short clips.</p>
-      </section>
-
-      <section class="work" id="work" aria-labelledby="work-heading">
-        <div class="section-heading">
-          <h2 id="work-heading">Selected work</h2>
-          <a href="https://github.com/nerrosha?tab=repositories">All repositories</a>
-        </div>
-        <div class="projects">
-          <article class="project">
-            <a class="project-link" href="https://github.com/nerrosha/y1-sync" aria-labelledby="y1-title" aria-describedby="y1-description">
-              <div class="project-visual y1-visual">
-                <img src="assets/y1-sync.webp" width="900" height="708" alt="The Y1 Sync app showing an album-by-album sync preview" fetchpriority="high">
-              </div>
-              <div class="project-details">
-                <p class="category">Music utility</p>
-                <h3 id="y1-title">Y1 Sync</h3>
-                <p class="project-description" id="y1-description">A Mac app and command-line tool for syncing and organizing music on an Innioasis Y1 player.</p>
-              </div>
+    <main class="intro">
+      <h1>Daniil<span>.</span></h1>
+      <section class="socials" id="links" aria-labelledby="links-heading" tabindex="-1">
+        <h2 id="links-heading">Find me online</h2>
+        <ul class="social-links">
+          <li>
+            <a href="https://github.com/nerrosha">
+              <span class="platform">GitHub</span>
+              <span class="handle">@nerrosha</span>
             </a>
-          </article>
-          <article class="project">
-            <a class="project-link" href="https://github.com/nerrosha/ClipForge-Releases" aria-labelledby="clipforge-title" aria-describedby="clipforge-description">
-              <div class="project-visual clip-visual">
-                <img src="assets/clipforge.webp" width="256" height="256" alt="" decoding="async">
-              </div>
-              <div class="project-details">
-                <p class="category">Video utility</p>
-                <h3 id="clipforge-title">ClipForge AI</h3>
-                <p class="project-description" id="clipforge-description">A desktop app that finds moments in long videos and turns them into vertical clips with subtitles.</p>
-              </div>
-            </a>
-          </article>
-        </div>
-      </section>
-
-      <section class="notes" id="notes" aria-labelledby="notes-heading">
-        <h2 id="notes-heading">Learning log</h2>
-        <div>
-          <p>My notes on Python, SQL, Git, the terminal, and the basics of C.</p>
-          <a href="https://github.com/nerrosha/learning-log">Read the log</a>
-        </div>
+          </li>
+        </ul>
       </section>
     </main>
-
-    <footer class="footer">
-      <span>Daniil</span>
-      <a href="https://github.com/nerrosha">Find me on GitHub</a>
-    </footer>
   </div>
 </body>
 </html>
