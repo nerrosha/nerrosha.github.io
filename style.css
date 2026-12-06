@@ -1,13 +1,11 @@
 :root {
   color-scheme: light;
-  --paper: #f8f8f4;
-  --ink: #1b231d;
-  --muted: #465049;
-  --line: #d8dcd4;
-  --accent: #d9f282;
-  --accent-ink: #527311;
-  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --paper: #fbfbfa;
+  --ink: #20211f;
+  --link: #414d60;
+  --focus: #355b84;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
 }
 
 * { box-sizing: border-box; }
@@ -16,75 +14,31 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 1rem/1.6 var(--sans);
-  -webkit-font-smoothing: antialiased;
+  font: 1rem/1.75 var(--sans);
 }
-
-a { color: inherit; text-underline-offset: .24em; }
-:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 5px; }
-h1, h2 { margin: 0; }
 
 .page {
   max-width: 36rem;
   margin-inline: auto;
-  padding: clamp(3.25rem, 12vh, 7rem) clamp(1.25rem, 5vw, 2rem) 3rem;
+  padding: clamp(3.5rem, 13vh, 7rem) clamp(1.25rem, 5vw, 2rem) 3rem;
 }
-
-.skip-link {
-  position: absolute;
-  z-index: 1;
-  top: .5rem;
-  left: .5rem;
-  padding: .5rem .875rem;
-  background: var(--accent);
-  transform: translateY(-200%);
-}
-
-.skip-link:focus { transform: none; }
 
 h1 {
-  margin-bottom: 2.25rem;
-  font-size: clamp(2.25rem, 5.5vw, 3.25rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -.035em;
+  margin: 0 0 .7rem;
+  font: 400 clamp(1.5rem, 3vw, 1.875rem)/1.2 var(--serif);
 }
 
-h2 {
-  margin-bottom: .8rem;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.4;
-  font-weight: 500;
+p { margin: 0; }
+
+a {
+  color: var(--link);
+  text-decoration-color: #8793a2;
+  text-underline-offset: .19em;
 }
 
-.social-links {
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
-  list-style: none;
-}
+a:hover { text-decoration-color: currentColor; }
 
-.social-links a {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .25rem 1rem;
-  padding-block: .8rem;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-}
-
-.social-links a:hover .platform,
-.social-links a:focus-visible .platform {
-  text-decoration: underline;
-}
-
-.platform { font-weight: 600; }
-
-.handle {
-  color: var(--muted);
-  font: .875rem/1.4 var(--mono);
-  overflow-wrap: anywhere;
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
 }
