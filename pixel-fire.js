@@ -8,8 +8,11 @@
 
   const size = 16;
   const flameLeft = 4;
+  const flameTop = 2;
   const frameInterval = 1000 / 18;
   const stillFrame = 16;
+  const regrowthFrames = 10;
+  const sparkSize = 4;
   const palette = ["", "#802b26", "#b74827", "#dc692f", "#f38d36", "#ffbb51", "#ffe180", "#fff2bb"];
   const logs = [
     [3, 21, 18, 3, "#483128"], [2, 20, 20, 2, "#6a4531"],
@@ -75,13 +78,20 @@
   function draw() {
     // The fixed 24 × 24 backing store keeps this crisp and independent of DPR.
     context.clearRect(0, 0, canvas.width, canvas.height);
-    for (let y = 0; y < size; y++) {
-      const shift = Math.round(sway * (1 - y / (size - 1)));
-      for (let x = 0; x < size; x++) {
-        const color = cells[y * size + x];
+    // Grow the entire flame shape from the embers using nearest-neighbor sampling.
+    const drawnSize = size - Math.round((size - sparkSize) * regrowth / regrowthFrames);
+    const sampleScale = size / drawnSize;
+    const left = flameLeft + Math.floor((size - drawnSize) / 2);
+    const top = flameTop + size - drawnSize;
+    for (let y = 0; y < drawnSize; y++) {
+      const sourceRow = Math.floor((y + .5) * sampleScale) * size;
+      const shift = Math.round(sway * (1 - y / (drawnSize - 1)));
+      for (let x = 0; x < drawnSize; x++) {
+        const sourceColumn = Math.floor((x + .5) * sampleScale);
+        const color = cells[sourceRow + sourceColumn];
         if (color) {
           context.fillStyle = palette[color];
-          context.fillRect(flameLeft + x + shift, 2 + y, 1, 1);
+          context.fillRect(left + x + shift, top + y, 1, 1);
         }
       }
     }
@@ -101,13 +111,12 @@
 
     frameIndex = (frameIndex + 1) % frames.length;
     const source = frames[frameIndex];
-    const lowestVisibleRow = Math.ceil(size * regrowth / 8);
     if (regrowth) regrowth--;
     for (let i = 0; i < cells.length; i++) {
       if (disturbance[i]) {
         disturbance[i]--;
       } else {
-        cells[i] = Math.floor(i / size) >= lowestVisibleRow ? source[i] : 0;
+        cells[i] = source[i];
       }
     }
   }
@@ -143,14 +152,9 @@
     frameIndex = stillFrame;
     cells.set(frames[stillFrame]);
     disturbance.fill(0);
-    setActionLabel("Blow out the campfire");
+    button.setAttribute("aria-label", "Blow out the campfire");
     draw();
     syncPlayback();
-  }
-
-  function setActionLabel(label) {
-    button.setAttribute("aria-label", label);
-    button.title = label;
   }
 
   function blowOut() {
@@ -160,11 +164,11 @@
       stillExtinguished = !stillExtinguished;
       if (stillExtinguished) cells.fill(0);
       else cells.set(frames[stillFrame]);
-      setActionLabel(stillExtinguished ? "Relight the campfire" : "Blow out the campfire");
+      button.setAttribute("aria-label", stillExtinguished ? "Relight the campfire" : "Blow out the campfire");
     } else {
       cells.fill(0);
       cooldown = 10;
-      regrowth = 7;
+      regrowth = regrowthFrames;
     }
     draw();
   }
@@ -173,7 +177,7 @@
     if (!request || cooldown || regrowth) return;
     const bounds = canvas.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width * canvas.width - flameLeft;
-    const y = (event.clientY - bounds.top) / bounds.height * canvas.height - 2;
+    const y = (event.clientY - bounds.top) / bounds.height * canvas.height - flameTop;
     if (x < 0 || x >= size || y < 0 || y >= size) {
       pointer = null;
       return;
