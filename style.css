@@ -12,13 +12,17 @@
 
 body {
   margin: 0;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  display: flex;
+  flex-direction: column;
   background: var(--paper);
   color: var(--ink);
   font: 1rem/1.75 var(--sans);
 }
 
 .page {
-  max-width: 36rem;
+  width: min(100%, 36rem);
   margin-inline: auto;
   padding: clamp(3.5rem, 13vh, 7rem) clamp(1.25rem, 5vw, 2rem) 3rem;
 }
@@ -41,4 +45,46 @@ a:hover { text-decoration-color: currentColor; }
 a:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 4px;
+}
+
+.camp {
+  --pixel: 4px;
+  margin-block-start: auto;
+}
+
+.campfire {
+  display: block;
+  inline-size: calc(24 * var(--pixel));
+  block-size: calc(24 * var(--pixel));
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.campfire[hidden] { display: none; }
+
+.campfire:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.campfire canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.camp-ground {
+  height: calc(20 * var(--pixel));
+  background: #735438 url("assets/ground.png") repeat-x center bottom / calc(96 * var(--pixel)) 100%;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 36rem) {
+  .camp { --pixel: 3px; }
 }
