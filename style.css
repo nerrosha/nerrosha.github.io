@@ -40,6 +40,9 @@ a {
   text-underline-offset: .19em;
 }
 
+/* Larger hit area for touch; the text keeps its size and position. */
+a { padding: .4em .5em; margin: -.4em -.5em; }
+
 a:hover { text-decoration-color: currentColor; }
 
 a:focus-visible {
@@ -65,6 +68,20 @@ a:focus-visible {
 }
 
 .campfire[hidden] { display: none; }
+
+.camp-hint {
+  display: none;
+  margin-block-end: .25rem;
+  text-align: center;
+  font-size: .8125rem;
+  line-height: 1.4;
+  color: var(--link);
+}
+
+@media (hover: none) {
+  .camp-hint { display: block; }
+  .camp:has(.campfire[hidden]) .camp-hint { display: none; }
+}
 
 .campfire:focus-visible {
   outline: 2px solid var(--focus);
