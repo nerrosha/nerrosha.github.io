@@ -35,6 +35,16 @@ h1 {
 p { margin: 0; }
 p + p { margin-block-start: .7rem; }
 
+h2 {
+  margin: 1.75rem 0 .35rem;
+  font: 400 1.125rem/1.35 var(--serif);
+}
+
+ul { margin: 0; padding-inline-start: 1.1rem; }
+li + li { margin-block-start: .25rem; }
+
+.mark { vertical-align: -.2em; margin-inline-end: .35em; }
+
 a {
   color: var(--link);
   text-decoration-color: #8793a2;
