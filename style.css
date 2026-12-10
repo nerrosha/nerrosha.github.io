@@ -43,7 +43,7 @@ h2 {
 ul { margin: 0; padding-inline-start: 1.1rem; }
 li + li { margin-block-start: .25rem; }
 
-.mark { vertical-align: -.2em; margin-inline-end: .35em; border-radius: 3px; }
+.mark { vertical-align: -.4em; margin-inline-end: .45em; border-radius: 5px; }
 
 a {
   color: var(--link);
