@@ -1,0 +1,19 @@
+# Daniil Slatinin
+
+> First-year Data Analysis student at the University of Messina, learning to program by building things.
+
+Site: https://nerrosha.github.io/
+Handle: nerrosha
+
+## Things I'm building
+
+- Prepo: a website for exam practice (in progress).
+- [Codot](https://t.me/kodotmentor_bot): a Telegram bot that teaches Python to beginners.
+
+## Links
+
+- [GitHub](https://github.com/nerrosha)
+- [Instagram](https://www.instagram.com/nerrosha/)
+- [X](https://x.com/nerrosha)
+- [LinkedIn](https://www.linkedin.com/in/daniilslatinin/)
+- [Telegram](https://t.me/nerrosha): the quickest way to reach me.
