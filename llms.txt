@@ -7,7 +7,7 @@ Handle: nerrosha
 
 ## Things I'm building
 
-- Prepo: a website for exam practice (in progress).
+- Capiamo: a website for exam practice (in progress).
 - [Codot](https://t.me/kodotmentor_bot): a Telegram bot that teaches Python to beginners.
 
 ## Links
