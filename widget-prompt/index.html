@@ -180,6 +180,63 @@
     }
     .pmore:hover { background: #eeeeea; }
 
+
+    /* Decorative floating widgets, the kind the prompt can build. Desktop and tablet only. */
+    .card { position: relative; z-index: 1; }
+    .stage { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    @media (min-width: 1000px) and (min-height: 700px) { .stage { display: block; } }
+
+    .w {
+      position: absolute;
+      top: var(--top);
+      right: calc(50% + 13rem + var(--gap));
+      padding: 14px 15px;
+      border-radius: 24px;
+      box-shadow: 0 14px 28px rgba(32, 33, 31, .14), 0 2px 5px rgba(32, 33, 31, .08);
+      transform: rotate(var(--r));
+      animation: bob var(--d, 7s) ease-in-out var(--delay, 0s) infinite alternate;
+      font-family: var(--sans);
+      text-align: start;
+    }
+    .w[style*="--side:r"] { right: auto; left: calc(50% + 13rem + var(--gap)); }
+    .w p { margin: 0; }
+    .w .t { font: 600 .75rem/1.25 var(--sans); letter-spacing: .01em; opacity: .85; }
+    .w .n { font: 700 3.1rem/1 var(--serif); letter-spacing: -.02em; margin-block-start: .35rem; }
+    .w .n span { margin-inline-start: .3rem; font: 600 .8125rem/1 var(--sans); letter-spacing: 0; opacity: .75; }
+    .w .f { font: 500 .6875rem/1.3 var(--sans); opacity: .7; }
+    .w-s { inline-size: 9.25rem; block-size: 9.25rem; display: flex; flex-direction: column; }
+    .w-s .f { margin-block-start: auto; }
+    .w-m { inline-size: 13rem; block-size: 6.25rem; display: flex; justify-content: space-between; gap: .5rem; }
+    .w-m .n { font-size: 2.4rem; }
+    .w-m .l, .w-m .r { display: flex; flex-direction: column; }
+    .w-m .t { white-space: nowrap; }
+    .w-m .r { align-items: flex-end; justify-content: flex-end; text-align: end; }
+    .w-l { inline-size: 11.75rem; block-size: 14.5rem; display: flex; flex-direction: column; }
+    .w-l .n { font-size: 3.6rem; }
+    .w-l .f { margin-block-start: auto; }
+
+    .grid { display: grid; grid-template-columns: repeat(7, .6875rem); gap: .3125rem; margin-block-start: .6rem; }
+    .wk { display: grid; grid-template-columns: repeat(7, .5rem); gap: .2rem; margin-block-end: .4rem; }
+    .d { display: block; aspect-ratio: 1; border-radius: 50%; background: currentColor; opacity: .2; }
+    .d.on { background: var(--accent); opacity: 1; }
+
+    .w-trip { background: #1f2a44; color: #fff; --accent: #ffb454; }
+    .w-gym { background: #f6e7c8; color: #4a2c14; --accent: #d9480f; }
+    .w-gym .n { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+    .w-grad { background: #12372a; color: #e9fff1; --accent: #8be0a4; }
+    .w-bday { background: #ffd9e0; color: #6b1a35; --accent: #e5446d; }
+    .w-bday .n { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; color: #e5446d; }
+    .w-gig { background: linear-gradient(135deg, #3b1f6e, #8a4fff); color: #fff; --accent: #fff; }
+    .w-gig .n { font-family: var(--sans); font-weight: 800; }
+    .w-paper { background: #fff; color: var(--ink); border: 1px solid #deded9; --accent: #20211f; }
+    .w-paper .n { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; letter-spacing: -.04em; }
+
+    @keyframes bob {
+      from { transform: rotate(var(--r)) translateY(0); }
+      to { transform: rotate(calc(var(--r) + 1.5deg)) translateY(-9px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .w { animation: none; } }
+
     @keyframes rise {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: none; }
@@ -193,6 +250,39 @@
   </style>
 </head>
 <body>
+  <div class="stage" aria-hidden="true">
+    <div class="w w-s w-trip" style="--r:-9deg;--top:7%;--gap:1.5rem;--d:7.5s">
+      <p class="t">Summer trip</p>
+      <p class="n">47<span>days</span></p>
+      <p class="f">until the beach</p>
+    </div>
+    <div class="w w-m w-gym" style="--r:4deg;--top:32%;--gap:3.5rem;--d:6.5s;--delay:-2s">
+      <div class="l"><p class="t">Gym streak</p><p class="n">12<span>days</span></p></div>
+      <div class="r"><div class="wk"><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d"></i><i class="d"></i></div><p class="f">this week</p></div>
+    </div>
+    <div class="w w-l w-grad" style="--r:-4deg;--top:52%;--gap:1.25rem;--d:8s;--delay:-4s">
+      <p class="t">Days to graduation</p>
+      <p class="n">112</p>
+      <div class="grid"><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></div>
+      <p class="f">streak 9 &middot; 3 sessions today</p>
+    </div>
+
+    <div class="w w-s w-bday" style="--r:8deg;--top:9%;--gap:2.5rem;--side:r;--d:7s;--delay:-1s">
+      <p class="t">Mia&rsquo;s birthday</p>
+      <p class="n">9<span>days</span></p>
+      <p class="f">buy the cake</p>
+    </div>
+    <div class="w w-m w-gig" style="--r:-6deg;--top:36%;--gap:1.25rem;--side:r;--d:8.5s;--delay:-3s">
+      <div class="l"><p class="t">Concert night</p><p class="n">3<span>days</span></p></div>
+      <div class="r"><p class="f">Fri &middot; 7:30 pm</p></div>
+    </div>
+    <div class="w w-l w-paper" style="--r:5deg;--top:56%;--gap:3rem;--side:r;--d:7s;--delay:-5s">
+      <p class="t">Days sober from Instagram</p>
+      <p class="n">23</p>
+      <div class="grid"><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d on"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></div>
+      <p class="f">best streak 31</p>
+    </div>
+  </div>
   <main class="card">
     <p class="eyebrow">iPhone widget</p>
     <h1>Exam countdown widget prompt</h1>
