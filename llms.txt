@@ -10,6 +10,10 @@ Handle: nerrosha
 - Capiamo: a website for exam practice (in progress).
 - [Codot](https://t.me/kodotmentor_bot): a Telegram bot that teaches Python to beginners.
 
+## Side quest
+
+- [Y1 Sync](https://github.com/nerrosha/y1-sync): a Mac app that syncs music to an Innioasis Y1 MP3 player and tidies what's already on it.
+
 ## Links
 
 - [GitHub](https://github.com/nerrosha)
