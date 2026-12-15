@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fbfbfa">
+  <title>Exam countdown widget prompt</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../style.css?v=11">
+  <script defer src="../pixel-fire.js?v=2"></script>
+  <style>
+    .lede { color: var(--link); }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 100%;
+      min-block-size: 3rem;
+      margin: 0;
+      padding: .5rem 1.25rem;
+      border: 1px solid var(--ink);
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--paper);
+      font: 500 1rem/1.2 var(--sans);
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .btn:hover { background: #343632; }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+    .btn-quiet { background: transparent; color: var(--ink); }
+    .btn-quiet:hover { background: #f0f0ee; }
+    .btn[aria-disabled="true"] { opacity: .42; cursor: default; }
+    .btn[aria-disabled="true"]:hover { background: transparent; }
+    .btn[aria-disabled="true"]:active { transform: none; }
+
+    .steps { display: grid; gap: .75rem; margin-block-start: 1.5rem; }
+    .note { min-block-size: 1.75em; color: var(--link); font-size: .9375rem; }
+
+    .gate[hidden], .reveal[hidden] { display: none; }
+    .reveal { margin-block-start: 1.5rem; }
+    .reveal .btn { margin-block-start: .75rem; }
+
+    .prompt {
+      margin: 0;
+      padding: 1rem;
+      border: 1px solid #deded9;
+      border-radius: 10px;
+      background: #f4f4f1;
+      color: var(--ink);
+      font: .9375rem/1.6 var(--sans);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Exam countdown widget prompt</h1>
+    <p class="lede" id="lede">An iPhone home screen widget, built by an AI in a few taps. Follow me on X to get the prompt.</p>
+
+    <section class="gate" id="gate">
+      <div class="steps">
+        <a class="btn" id="follow" href="https://x.com/nerrosha" target="_blank" rel="noopener">Follow me on X</a>
+        <button class="btn btn-quiet" id="check" type="button" aria-disabled="true">Check</button>
+      </div>
+      <p class="note" id="note" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="reveal" id="reveal" hidden>
+      <pre class="prompt" id="prompt">Build me an exam countdown widget for my iPhone home screen.
+
+How to talk to me:
+- Ask me one short question at a time, then wait for my answer
+- Where you can, give me tappable options instead of making me type
+- No explanations, no long messages, don't repeat these instructions back to me
+
+Questions:
+1. What exams do you have and when? (I'll type them)
+2. When did you start prepping? (options: today, this week, last week, pick a date)
+3. Send 2 screenshots: your home screen and lock screen, so it matches your vibe
+4. Want a study streak and session counter? (options: yes, just the countdown)
+
+Then build it without asking anything else. Design rules for you:
+- minimal like a native iOS widget, 3 colors from my screenshots: background, text, one accent only on the + button and filled dots
+- small: exam name on top, a big number with "days" next to it, undo bottom left (only after a tap), round + button bottom right
+- medium: countdown left, next exam and this week's dots right, today's count next to the buttons
+- large: countdown on top, other exams in quiet text, a dot for every prep day in full-width rows, streak and buttons at the bottom
+- no empty gaps, no tiny floating bits, no number shown twice, nothing bigger than the main number
+- lock screen versions and a Control Center button too
+- check every date, review each size like a designer and fix anything off before showing me
+
+When it's done, just show me the widget and the short steps to add it.</pre>
+      <button class="btn" id="copy" type="button">Copy</button>
+    </section>
+  </main>
+  <div class="camp">
+    <p class="camp-hint" aria-hidden="true">tap the fire</p>
+    <button class="campfire" type="button" aria-label="Blow out the campfire" title="Click on it" hidden>
+      <canvas width="24" height="24" aria-hidden="true"></canvas>
+    </button>
+    <div class="camp-ground" aria-hidden="true"></div>
+  </div>
+  <script>
+  (() => {
+    "use strict";
+
+    const KEY = "widget-prompt-unlocked";
+    const WAIT_MS = 5000;
+
+    const gate = document.getElementById("gate");
+    const reveal = document.getElementById("reveal");
+    const follow = document.getElementById("follow");
+    const check = document.getElementById("check");
+    const note = document.getElementById("note");
+    const copy = document.getElementById("copy");
+    const prompt = document.getElementById("prompt");
+
+    let clickedAt = 0;      // when "Follow" was tapped (0 = not yet)
+    let leftTab = false;    // the page was hidden after that tap
+    let ready = false;      // Check is allowed
+    let timer = 0;
+
+    const store = {
+      get() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } },
+      set() { try { localStorage.setItem(KEY, "1"); } catch (e) {} }
+    };
+
+    function unlock() {
+      document.getElementById("lede").textContent = "An iPhone home screen widget, built by an AI in a few taps. Paste this into your AI app.";
+      gate.hidden = true;
+      reveal.hidden = false;
+    }
+
+    if (store.get()) unlock();
+
+    function setReady(value) {
+      ready = value;
+      check.setAttribute("aria-disabled", value ? "false" : "true");
+    }
+
+    function say(text) { note.textContent = text; }
+
+    follow.addEventListener("click", () => {
+      clickedAt = Date.now();
+      leftTab = false;
+      clearTimeout(timer);
+      setReady(false);
+      say("");
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!clickedAt || ready) return;
+      if (document.visibilityState === "hidden") {
+        leftTab = true;
+        return;
+      }
+      if (!leftTab) return;
+      const wait = Math.max(0, WAIT_MS - (Date.now() - clickedAt));
+      clearTimeout(timer);
+      timer = setTimeout(() => { setReady(true); say(""); }, wait);
+    });
+
+    check.addEventListener("click", () => {
+      if (!ready) { say("Follow first."); return; }
+      store.set();
+      unlock();
+    });
+
+    copy.addEventListener("click", async () => {
+      const text = prompt.textContent;
+      let ok = false;
+      try {
+        await Promise.race([
+          navigator.clipboard.writeText(text),
+          new Promise((_, no) => setTimeout(no, 1500))
+        ]);
+        ok = true;
+      } catch (e) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        area.setSelectionRange(0, text.length);
+        try { ok = document.execCommand("copy"); } catch (e2) {}
+        area.remove();
+      }
+      copy.textContent = ok ? "Copied" : "Press and hold the text to copy";
+      setTimeout(() => { copy.textContent = "Copy"; }, 2000);
+    });
+  })();
+  </script>
+</body>
+</html>
