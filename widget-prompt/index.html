@@ -2,70 +2,123 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#fbfbfa">
   <title>Exam countdown widget prompt</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="stylesheet" href="../style.css?v=11">
-  <script defer src="../pixel-fire.js?v=2"></script>
   <style>
-    .lede { color: var(--link); }
+    body {
+      align-items: center;
+      justify-content: center;
+      padding: max(2rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(2.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+      text-align: center;
+    }
+
+    .card {
+      inline-size: min(100%, 26rem);
+      animation: rise .5s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    .eyebrow {
+      margin: 0 0 1rem;
+      color: var(--link);
+      font: 600 .8125rem/1.2 var(--sans);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font: 400 clamp(2.25rem, 11vw, 3.25rem)/1.08 var(--serif);
+      letter-spacing: -.01em;
+      text-wrap: balance;
+    }
+
+    .lede {
+      margin-block-start: 1.1rem;
+      color: var(--link);
+      font-size: 1.1875rem;
+      line-height: 1.55;
+      text-wrap: balance;
+    }
 
     .btn {
       display: flex;
       align-items: center;
       justify-content: center;
       inline-size: 100%;
-      min-block-size: 3rem;
+      min-block-size: 3.5rem;
       margin: 0;
-      padding: .5rem 1.25rem;
-      border: 1px solid var(--ink);
-      border-radius: 10px;
+      padding: .75rem 1.5rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 16px;
       background: var(--ink);
       color: var(--paper);
-      font: 500 1rem/1.2 var(--sans);
+      font: 600 1.125rem/1.2 var(--sans);
       text-decoration: none;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
+      transition: background-color .2s, color .2s, border-color .2s, opacity .2s, transform .12s;
     }
     .btn:hover { background: #343632; }
-    .btn:active { transform: translateY(1px); }
+    .btn:active { transform: scale(.985); }
     .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
     .btn-quiet { background: transparent; color: var(--ink); }
     .btn-quiet:hover { background: #f0f0ee; }
-    .btn[aria-disabled="true"] { opacity: .42; cursor: default; }
-    .btn[aria-disabled="true"]:hover { background: transparent; }
+    /* The step the visitor should do next is the filled one. */
+    .btn-done { background: transparent; color: var(--link); border-color: #cfcfca; }
+    .btn-done:hover { background: #f0f0ee; }
+    .btn[aria-disabled="true"] {
+      border-color: #d4d4cf;
+      color: #85867f;
+      background: transparent;
+      cursor: default;
+    }
     .btn[aria-disabled="true"]:active { transform: none; }
 
-    .steps { display: grid; gap: .75rem; margin-block-start: 1.5rem; }
-    .note { min-block-size: 1.75em; color: var(--link); font-size: .9375rem; }
+    .steps { display: grid; gap: .875rem; margin-block-start: 2.25rem; }
+    .note { min-block-size: 1.6em; margin-block-start: 1rem; color: var(--link); font-size: 1rem; line-height: 1.6; }
 
     .gate[hidden], .reveal[hidden] { display: none; }
-    .reveal { margin-block-start: 1.5rem; }
-    .reveal .btn { margin-block-start: .75rem; }
+    .reveal { margin-block-start: 2rem; }
+    .reveal .btn { margin-block-end: 1rem; }
 
     .prompt {
       margin: 0;
-      padding: 1rem;
+      padding: 1.25rem 1.125rem;
       border: 1px solid #deded9;
-      border-radius: 10px;
+      border-radius: 16px;
       background: #f4f4f1;
       color: var(--ink);
-      font: .9375rem/1.6 var(--sans);
+      font: 1rem/1.65 var(--sans);
+      text-align: start;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
       user-select: text;
       -webkit-user-select: text;
     }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card { animation: none; }
+      .btn { transition: none; }
+    }
+    /* Long prompt: start at the top instead of centering once it is revealed. */
+    body.is-open { justify-content: flex-start; }
   </style>
 </head>
 <body>
-  <main class="page">
+  <main class="card">
+    <p class="eyebrow">iPhone widget</p>
     <h1>Exam countdown widget prompt</h1>
-    <p class="lede" id="lede">An iPhone home screen widget, built by an AI in a few taps. Follow me on X to get the prompt.</p>
+    <p class="lede" id="lede">Follow me on X to unlock the prompt.</p>
 
     <section class="gate" id="gate">
       <div class="steps">
@@ -76,6 +129,7 @@
     </section>
 
     <section class="reveal" id="reveal" hidden>
+      <button class="btn" id="copy" type="button">Copy prompt</button>
       <pre class="prompt" id="prompt">Build me an exam countdown widget for my iPhone home screen.
 
 How to talk to me:
@@ -99,22 +153,15 @@ Then build it without asking anything else. Design rules for you:
 - check every date, review each size like a designer and fix anything off before showing me
 
 When it's done, just show me the widget and the short steps to add it.</pre>
-      <button class="btn" id="copy" type="button">Copy</button>
     </section>
   </main>
-  <div class="camp">
-    <p class="camp-hint" aria-hidden="true">tap the fire</p>
-    <button class="campfire" type="button" aria-label="Blow out the campfire" title="Click on it" hidden>
-      <canvas width="24" height="24" aria-hidden="true"></canvas>
-    </button>
-    <div class="camp-ground" aria-hidden="true"></div>
-  </div>
   <script>
   (() => {
     "use strict";
 
     const KEY = "widget-prompt-unlocked";
     const WAIT_MS = 5000;
+    const COPY_LABEL = "Copy prompt";
 
     const gate = document.getElementById("gate");
     const reveal = document.getElementById("reveal");
@@ -123,6 +170,7 @@ When it's done, just show me the widget and the short steps to add it.</pre>
     const note = document.getElementById("note");
     const copy = document.getElementById("copy");
     const prompt = document.getElementById("prompt");
+    const lede = document.getElementById("lede");
 
     let clickedAt = 0;      // when "Follow" was tapped (0 = not yet)
     let leftTab = false;    // the page was hidden after that tap
@@ -135,9 +183,10 @@ When it's done, just show me the widget and the short steps to add it.</pre>
     };
 
     function unlock() {
-      document.getElementById("lede").textContent = "An iPhone home screen widget, built by an AI in a few taps. Paste this into your AI app.";
+      lede.textContent = "Paste it into your AI app and answer a few quick questions.";
       gate.hidden = true;
       reveal.hidden = false;
+      document.body.classList.add("is-open");
     }
 
     if (store.get()) unlock();
@@ -145,6 +194,8 @@ When it's done, just show me the widget and the short steps to add it.</pre>
     function setReady(value) {
       ready = value;
       check.setAttribute("aria-disabled", value ? "false" : "true");
+      check.classList.toggle("btn-quiet", !value);
+      follow.classList.toggle("btn-done", value);
     }
 
     function say(text) { note.textContent = text; }
@@ -154,7 +205,7 @@ When it's done, just show me the widget and the short steps to add it.</pre>
       leftTab = false;
       clearTimeout(timer);
       setReady(false);
-      say("");
+      say("Follow me, then come back here.");
     });
 
     document.addEventListener("visibilitychange", () => {
@@ -166,13 +217,14 @@ When it's done, just show me the widget and the short steps to add it.</pre>
       if (!leftTab) return;
       const wait = Math.max(0, WAIT_MS - (Date.now() - clickedAt));
       clearTimeout(timer);
-      timer = setTimeout(() => { setReady(true); say(""); }, wait);
+      timer = setTimeout(() => { setReady(true); say("Welcome back. Tap Check."); }, wait);
     });
 
     check.addEventListener("click", () => {
       if (!ready) { say("Follow first."); return; }
       store.set();
       unlock();
+      window.scrollTo(0, 0);
     });
 
     copy.addEventListener("click", async () => {
@@ -197,7 +249,7 @@ When it's done, just show me the widget and the short steps to add it.</pre>
         area.remove();
       }
       copy.textContent = ok ? "Copied" : "Press and hold the text to copy";
-      setTimeout(() => { copy.textContent = "Copy"; }, 2000);
+      setTimeout(() => { copy.textContent = COPY_LABEL; }, 2000);
     });
   })();
   </script>
