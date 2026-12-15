@@ -1,11 +1,33 @@
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/geist-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("assets/fonts/outfit-latin.woff2") format("woff2");
+}
+
 :root {
   color-scheme: light;
-  --paper: #fbfbfa;
-  --ink: #20211f;
-  --link: #414d60;
-  --focus: #355b84;
-  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --serif: Georgia, "Times New Roman", serif;
+  --paper: #f7faff;
+  --ink: #15172a;
+  --muted: #566078;
+  --link: #2f55f4;
+  --accent: #2f55f4;
+  --accent-hover: #2446d6;
+  --yellow: #ffc93c;
+  --line: #d6def0;
+  --tint: #eaf0ff;
+  --focus: #2f55f4;
+  --sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --display: "Outfit", "Geist", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -29,8 +51,8 @@ body {
 
 h1 {
   margin: 0 0 .75rem;
-  font: 400 clamp(2.25rem, 9vw, 2.75rem)/1.1 var(--serif);
-  letter-spacing: -.01em;
+  font: 600 clamp(2.5rem, 10vw, 3.25rem)/1.02 var(--display);
+  letter-spacing: -.035em;
 }
 
 p { margin: 0; }
@@ -38,7 +60,8 @@ p + p { margin-block-start: .7rem; }
 
 h2 {
   margin: 1.5rem 0 .3rem;
-  font: 400 1.125rem/1.35 var(--serif);
+  font: 500 1.1875rem/1.3 var(--display);
+  letter-spacing: -.01em;
 }
 
 ul { margin: 0; padding-inline-start: 1.1rem; }
@@ -59,31 +82,33 @@ li + li { margin-block-start: .25rem; }
   min-block-size: 3.25rem;
   margin: 0;
   padding: .6rem 1rem;
-  border: 1.5px solid var(--ink);
-  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
   color: var(--ink);
-  font: 600 1.0625rem/1.25 var(--sans);
+  font: 500 1.0625rem/1.25 var(--sans);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   transition: background-color .2s, color .2s, transform .12s;
 }
-.link-btn:hover { background: #f0f0ee; }
+.link-btn:hover { background: var(--tint); border-color: #b9c6ea; }
 .link-btn:active { transform: scale(.985); }
 .link-btn-main {
   grid-column: 1 / -1;
   min-block-size: 3.75rem;
-  background: var(--ink);
-  color: var(--paper);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
 }
-.link-btn-main:hover { background: #343632; }
+.link-btn-main:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .link-btn small { font: 400 .8125rem/1.3 var(--sans); opacity: .78; }
 
 .mark { vertical-align: -.4em; margin-inline-end: .45em; border-radius: 5px; }
 
 a {
   color: var(--link);
-  text-decoration-color: #8793a2;
+  text-decoration-color: #9db0f7;
   text-underline-offset: .19em;
 }
 
@@ -122,7 +147,7 @@ a:focus-visible {
   text-align: center;
   font-size: .8125rem;
   line-height: 1.4;
-  color: var(--link);
+  color: var(--muted);
 }
 
 @media (hover: none) {
