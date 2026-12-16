@@ -1,33 +1,31 @@
+/* Light theme only. Every colour and size used by both pages is a token here. */
 @font-face {
-  font-family: "Geist";
+  font-family: "Schibsted Grotesk";
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("assets/fonts/geist-latin.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Outfit";
-  font-style: normal;
-  font-weight: 500 700;
-  font-display: swap;
-  src: url("assets/fonts/outfit-latin.woff2") format("woff2");
+  src: url("assets/fonts/schibsted-grotesk-latin.woff2") format("woff2");
 }
 
 :root {
   color-scheme: light;
-  --paper: #f7faff;
-  --ink: #15172a;
-  --muted: #566078;
-  --link: #2f55f4;
-  --accent: #2f55f4;
-  --accent-hover: #2446d6;
-  --yellow: #ffc93c;
-  --line: #d6def0;
-  --tint: #eaf0ff;
-  --focus: #2f55f4;
-  --sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --display: "Outfit", "Geist", system-ui, sans-serif;
+  --paper: #f4f6fb;
+  --surface: #e7ebf5;
+  --line: #d3d9e8;
+  --ink: #151a2b;
+  --muted: #525a73;
+  --link: #a8430c;
+  --link-hover: #8c3608;
+  --spark: #e0661f;
+  --on-link: #ffffff;
+  --glow: rgb(255 138 42 / 20%);
+  --soil: #735438;
+
+  --font: "Schibsted Grotesk", system-ui, sans-serif;
+  --text-s: .875rem;
+  --text-m: 1rem;
+  --text-l: 1.0625rem;
+  --text-xl: 1.1875rem;
 }
 
 * { box-sizing: border-box; }
@@ -40,55 +38,109 @@ body {
   flex-direction: column;
   background: var(--paper);
   color: var(--ink);
-  font: 1rem/1.75 var(--sans);
+  font: var(--text-m)/1.6 var(--font);
 }
 
-.page {
-  width: min(100%, 36rem);
-  margin-inline: auto;
-  padding: clamp(1.5rem, 5vh, 4.5rem) clamp(1.25rem, 5vw, 2rem) .5rem;
+/* Pixel lettering: one unit of the drawing is --u on screen. */
+.pixel {
+  display: block;
+  inline-size: calc(var(--w) * var(--u));
+  max-inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--w) / var(--h);
+  fill: var(--ink);
 }
+.pixel .spark { fill: var(--spark); }
 
-h1 {
-  margin: 0 0 .75rem;
-  font: 600 clamp(2.5rem, 10vw, 3.25rem)/1.02 var(--display);
-  letter-spacing: -.035em;
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-
-p { margin: 0; }
-p + p { margin-block-start: .7rem; }
-
-h2 {
-  margin: 1.5rem 0 .3rem;
-  font: 500 1.1875rem/1.3 var(--display);
-  letter-spacing: -.01em;
-}
-
-ul { margin: 0; padding-inline-start: 1.1rem; }
-li + li { margin-block-start: .25rem; }
-
-.mark { vertical-align: -.4em; margin-inline-end: .45em; border-radius: 5px; }
 
 a {
   color: var(--link);
-  text-decoration-color: #9db0f7;
   text-underline-offset: .19em;
+  /* Larger hit area for touch; the text keeps its size and position. */
+  padding: .4em .25em;
+  margin: -.4em -.25em;
+}
+a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* ---------- homepage ---------- */
+
+.page {
+  inline-size: min(100%, 38rem);
+  margin-inline: auto;
+  padding: 3.5rem 1.5rem 0;
 }
 
-/* Larger hit area for touch; the text keeps its size and position. */
-a { padding: .4em .5em; margin: -.4em -.5em; }
+h1 { margin: 0; --u: 4px; }
+p { margin: 0; }
 
-a:hover { text-decoration-color: currentColor; }
+.bio { margin-block-start: 2.125rem; font-size: var(--text-l); }
 
-a:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 4px;
+h2 {
+  margin: 2.25rem 0 .5rem;
+  color: var(--muted);
+  font-size: var(--text-s);
+  font-weight: 600;
+  line-height: 1.4;
 }
+
+h3 {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.project + .project { margin-block-start: 1.375rem; }
+.project p { margin-block-start: .25rem; }
+.lockup { display: block; inline-size: 9.1875rem; block-size: auto; margin-inline-start: -.125rem; }
+.status { color: var(--muted); font-size: var(--text-s); font-weight: 500; }
+.icon { border-radius: 5px; }
+.hello + .hello { margin-block-start: .75rem; }
+
+/* ---------- campfire ---------- */
 
 .camp {
   --pixel: 4px;
+  position: relative;
+  isolation: isolate;
   margin-block-start: auto;
+  padding-block-start: 2rem;
+  overflow: hidden;
 }
+
+/* Warm light around the fire. */
+.camp::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline-start: 50%;
+  inset-block-end: calc(-8 * var(--pixel));
+  inline-size: calc(90 * var(--pixel));
+  block-size: calc(56 * var(--pixel));
+  translate: -50%;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  pointer-events: none;
+}
+
+.camp-hint {
+  color: var(--muted);
+  font-size: var(--text-s);
+  line-height: 1.4;
+  text-align: center;
+}
+.camp:has(.campfire[hidden]) .camp-hint { visibility: hidden; }
 
 .campfire {
   display: block;
@@ -101,44 +153,25 @@ a:focus-visible {
   cursor: pointer;
   touch-action: pan-y;
 }
-
 .campfire[hidden] { display: none; }
-
-.camp-hint {
-  display: none;
-  margin-block-end: .25rem;
-  text-align: center;
-  font-size: .8125rem;
-  line-height: 1.4;
-  color: var(--muted);
-}
-
-@media (hover: none) {
-  .camp-hint { display: block; }
-  .camp:has(.campfire[hidden]) .camp-hint { display: none; }
-}
-
-.campfire:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 4px;
-}
-
+.campfire:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .campfire canvas {
   display: block;
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   image-rendering: pixelated;
   pointer-events: none;
 }
 
 .camp-ground {
-  height: calc(20 * var(--pixel));
-  background: #735438 url("assets/ground.png?v=3") repeat-x left bottom / calc(256 * var(--pixel)) 100%;
+  block-size: calc(20 * var(--pixel));
+  background: var(--soil) url("assets/ground.png?v=3") repeat-x left bottom / calc(256 * var(--pixel)) 100%;
   image-rendering: crisp-edges;
   image-rendering: pixelated;
 }
 
-@media (max-width: 36rem) {
-  .camp { --pixel: 3px; }
+@media (min-width: 48rem) {
+  .page { padding-block-start: 4.5rem; }
+  h1 { --u: 5px; }
+  .camp { --pixel: 5px; }
 }
-
