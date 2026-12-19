@@ -175,3 +175,62 @@ h3 {
   h1 { --u: 5px; }
   .camp { --pixel: 5px; }
 }
+
+
+/* ---------- Say hello: social logos ---------- */
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Each social is a light pill button, and the Telegram pills below. */
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  box-sizing: border-box;
+  block-size: 2.25rem;
+  min-inline-size: 2.25rem;
+  padding: 0 .8rem 0 .7rem;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+}
+/* Icon-only X: a circle of the same height. */
+.socials a:not(:has(span)) { inline-size: 2.25rem; padding: 0; }
+.socials a:hover { color: var(--link); border-color: var(--link); background: var(--surface); }
+.socials svg { display: block; inline-size: 1.2rem; block-size: 1.2rem; flex: none; }
+.socials a span { font-size: var(--text-s); font-weight: 500; line-height: 1; }
+.socials + .hello { margin-block-start: .75rem; color: var(--muted); font-size: var(--text-s); line-height: 1.9; }
+
+/* "Telegram" / "Telegram channel": pill buttons with the plane icon and the name inside,
+   matching the social pills above, sized to sit inside the sentence. */
+.nowrap { white-space: nowrap; }
+.hello a.tg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  box-sizing: border-box;
+  block-size: 1.875rem;
+  padding: 0 .7rem 0 .55rem;
+  margin: 0 .05rem;
+  vertical-align: middle;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+}
+.hello a.tg-link:hover { color: var(--link); border-color: var(--link); background: var(--surface); }
+.hello a.tg-link span { font-size: var(--text-s); font-weight: 500; line-height: 1; }
+/* The paper plane's visual weight sits slightly right and low, so nudge it back. */
+.hello a.tg-link svg { display: block; inline-size: .95rem; block-size: .95rem; flex: none; translate: -1.5px 0; }

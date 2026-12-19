@@ -7,7 +7,7 @@ Handle: nerrosha
 
 ## Things I'm building
 
-- Capiamo: a website for exam practice (in progress).
+- Capiamo: turns lecture notes and PDFs into interactive exam practice (in progress).
 - [Codot](https://t.me/kodotmentor_bot): a Telegram bot that teaches Python to beginners.
 
 ## Side quest
@@ -21,3 +21,4 @@ Handle: nerrosha
 - [X](https://x.com/nerrosha)
 - [LinkedIn](https://www.linkedin.com/in/daniilslatinin/)
 - [Telegram](https://t.me/nerrosha): the quickest way to reach me.
+- [Telegram channel](https://t.me/heynerrosha): what I am building.
