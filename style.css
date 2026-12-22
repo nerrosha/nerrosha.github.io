@@ -1,236 +1,150 @@
-/* Light theme only. Every colour and size used by both pages is a token here. */
+/* The two widget pages. Same type, paper and pills as the home page. */
 @font-face {
   font-family: "Schibsted Grotesk";
-  font-style: normal;
   font-weight: 400 700;
   font-display: swap;
   src: url("assets/fonts/schibsted-grotesk-latin.woff2") format("woff2");
 }
-
 :root {
   color-scheme: light;
-  --paper: #f4f6fb;
-  --surface: #e7ebf5;
-  --line: #d3d9e8;
-  --ink: #151a2b;
-  --muted: #525a73;
-  --link: #a8430c;
-  --link-hover: #8c3608;
-  --spark: #e0661f;
-  --on-link: #ffffff;
-  --glow: rgb(255 138 42 / 20%);
-  --soil: #735438;
-
-  --font: "Schibsted Grotesk", system-ui, sans-serif;
-  --text-s: .875rem;
-  --text-m: 1rem;
-  --text-l: 1.0625rem;
-  --text-xl: 1.1875rem;
+  --paper: #fbfbfa;
+  --ink: #17181c;
+  --muted: #6b6e76;
+  --faint: #9a9da5;
+  --line: #e6e6e3;
+  --soft: #f2f2ef;
 }
-
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
-  min-block-size: 100vh;
-  min-block-size: 100svh;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  padding: max(2.5rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(2.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
   background: var(--paper);
   color: var(--ink);
-  font: var(--text-m)/1.6 var(--font);
-}
-
-/* Pixel lettering: one unit of the drawing is --u on screen. */
-.pixel {
-  display: block;
-  inline-size: calc(var(--w) * var(--u));
-  max-inline-size: 100%;
-  block-size: auto;
-  aspect-ratio: var(--w) / var(--h);
-  fill: var(--ink);
-}
-.pixel .spark { fill: var(--spark); }
-
-.sr-only {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-a {
-  color: var(--link);
-  text-underline-offset: .19em;
-  /* Larger hit area for touch; the text keeps its size and position. */
-  padding: .4em .25em;
-  margin: -.4em -.25em;
-}
-a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-
-/* ---------- homepage ---------- */
-
-.page {
-  inline-size: min(100%, 38rem);
-  margin-inline: auto;
-  padding: 3.5rem 1.5rem 0;
-}
-
-h1 { margin: 0; --u: 4px; }
-p { margin: 0; }
-
-.bio { margin-block-start: 2.125rem; font-size: var(--text-l); }
-
-h2 {
-  margin: 2.25rem 0 .5rem;
-  color: var(--muted);
-  font-size: var(--text-s);
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-h3 {
-  display: flex;
-  align-items: center;
-  gap: .625rem;
-  margin: 0;
-  font-size: var(--text-xl);
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.project + .project { margin-block-start: 1.375rem; }
-.project p { margin-block-start: .25rem; }
-.lockup { display: block; inline-size: 9.1875rem; block-size: auto; margin-inline-start: -.125rem; }
-.status { color: var(--muted); font-size: var(--text-s); font-weight: 500; }
-.icon { border-radius: 5px; }
-.hello + .hello { margin-block-start: .75rem; }
-
-/* ---------- campfire ---------- */
-
-.camp {
-  --pixel: 4px;
-  position: relative;
-  isolation: isolate;
-  margin-block-start: auto;
-  padding-block-start: 2rem;
-  overflow: hidden;
-}
-
-/* Warm light around the fire. */
-.camp::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset-inline-start: 50%;
-  inset-block-end: calc(-8 * var(--pixel));
-  inline-size: calc(90 * var(--pixel));
-  block-size: calc(56 * var(--pixel));
-  translate: -50%;
-  background: radial-gradient(closest-side, var(--glow), transparent);
-  pointer-events: none;
-}
-
-.camp-hint {
-  color: var(--muted);
-  font-size: var(--text-s);
-  line-height: 1.4;
+  font: .9375rem/1.55 "Schibsted Grotesk", system-ui, sans-serif;
   text-align: center;
+  -webkit-font-smoothing: antialiased;
 }
-.camp:has(.campfire[hidden]) .camp-hint { visibility: hidden; }
+p, h1 { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-.campfire {
-  display: block;
-  inline-size: calc(24 * var(--pixel));
-  block-size: calc(24 * var(--pixel));
-  margin: 0 auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  touch-action: pan-y;
-}
-.campfire[hidden] { display: none; }
-.campfire:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
-.campfire canvas {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  image-rendering: pixelated;
-  pointer-events: none;
-}
+.card { position: relative; z-index: 1; width: min(100%, 26rem); }
+.me { display: inline-block; padding: .5rem .75rem; font-weight: 600; text-decoration: none; }
+.kicker { margin-top: 2.25rem; color: var(--muted); font-size: .8125rem; }
+h1 { margin-top: .625rem; font-size: 2rem; line-height: 1.15; letter-spacing: -.022em; font-weight: 500; text-wrap: balance; }
+h1 span { color: var(--faint); }
+.lede { margin-top: 1rem; color: var(--muted); font-size: 1rem; text-wrap: balance; }
+.cl { display: inline-block; width: 1em; height: 1em; margin-right: .25em; vertical-align: -.14em; color: #d97757; }
 
-.camp-ground {
-  block-size: calc(20 * var(--pixel));
-  background: var(--soil) url("assets/ground.png?v=3") repeat-x left bottom / calc(256 * var(--pixel)) 100%;
-  image-rendering: crisp-edges;
-  image-rendering: pixelated;
-}
-
-@media (min-width: 48rem) {
-  .page { padding-block-start: 4.5rem; }
-  h1 { --u: 5px; }
-  .camp { --pixel: 5px; }
-}
-
-
-/* ---------- Say hello: social logos ---------- */
-
-.socials {
+.btn, .pcopy {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* Each social is a light pill button, and the Telegram pills below. */
-.socials a {
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .4rem;
-  box-sizing: border-box;
-  block-size: 2.25rem;
-  min-inline-size: 2.25rem;
-  padding: 0 .8rem 0 .7rem;
-  margin: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink);
   border-radius: 999px;
-  color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
-  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform .12s, background-color .2s, border-color .2s, color .2s;
 }
-/* Icon-only X: a circle of the same height. */
-.socials a:not(:has(span)) { inline-size: 2.25rem; padding: 0; }
-.socials a:hover { color: var(--link); border-color: var(--link); background: var(--surface); }
-.socials svg { display: block; inline-size: 1.2rem; block-size: 1.2rem; flex: none; }
-.socials a span { font-size: var(--text-s); font-weight: 500; line-height: 1; }
-.socials + .hello { margin-block-start: .75rem; color: var(--muted); font-size: var(--text-s); line-height: 1.9; }
+.btn:hover, .pcopy:hover { background: #33353c; }
+.btn:active, .pcopy:active { transform: scale(.98); }
+.btn { width: 100%; min-height: 3.25rem; margin: 0; padding: .75rem 1.5rem; font-size: 1rem; }
+/* The step the visitor should do next is the filled one. */
+.btn-quiet, .btn-done { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn-quiet:hover, .btn-done:hover { background: transparent; border-color: var(--ink); }
+.btn[aria-disabled="true"], .btn[aria-disabled="true"]:hover { border-color: var(--line); color: var(--faint); cursor: default; }
+.btn[aria-disabled="true"]:active { transform: none; }
 
-/* "Telegram" / "Telegram channel": pill buttons with the plane icon and the name inside,
-   matching the social pills above, sized to sit inside the sentence. */
-.nowrap { white-space: nowrap; }
-.hello a.tg-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .35rem;
-  box-sizing: border-box;
-  block-size: 1.875rem;
-  padding: 0 .7rem 0 .55rem;
-  margin: 0 .05rem;
-  vertical-align: middle;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--ink);
-  text-decoration: none;
-  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+.steps { display: grid; gap: .625rem; margin-top: 2rem; }
+.note { min-height: 1.6em; margin-top: .75rem; color: var(--muted); font-size: .8125rem; }
+.also { display: flex; align-items: center; justify-content: center; gap: .5rem; margin-top: 1.5rem; color: var(--muted); font-size: .8125rem; }
+.also a { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; color: var(--ink); font-weight: 600; }
+
+.gate[hidden], .reveal[hidden] { display: none; }
+.reveal { margin-top: 1.75rem; }
+
+.pcard { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; text-align: left; }
+.pbar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .5rem .5rem .5rem 1.125rem; border-bottom: 1px solid var(--line); }
+.plabel { color: var(--muted); font-size: .8125rem; }
+.pcopy { min-height: 2.75rem; min-width: 5rem; padding: .25rem 1rem; font-size: .8125rem; }
+.pbody { position: relative; max-height: 15rem; overflow: hidden; }
+.pcard[data-open="true"] .pbody { max-height: none; }
+.prompt { margin: 0; padding: 1.125rem 1.125rem 1.25rem; font: .875rem/1.6 "Schibsted Grotesk", system-ui, sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.pfade { position: absolute; inset: auto 0 0 0; height: 8rem; pointer-events: none; background: linear-gradient(to bottom, rgb(255 255 255 / 0%), #fff 90%); }
+.pcard[data-open="true"] .pfade { display: none; }
+.pmore { display: block; width: 100%; min-height: 3rem; margin: 0; padding: .5rem 1rem; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); font: 600 .875rem/1.2 "Schibsted Grotesk", system-ui, sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.pmore:hover { background: var(--soft); }
+.pmore:focus-visible { outline-offset: -4px; }
+
+/* Decorative example widgets, the kind the prompt builds. Wide screens only. */
+.stage { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+@media (min-width: 1100px) and (min-height: 700px) { .stage { display: block; } }
+.w {
+  position: absolute;
+  top: var(--top);
+  right: calc(50% + 13rem + var(--gap));
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  border-radius: 24px;
+  box-shadow: 0 14px 28px rgb(21 26 43 / 14%), 0 2px 5px rgb(21 26 43 / 8%);
+  transform: rotate(var(--r));
+  animation: bob var(--d, 7s) ease-in-out var(--delay, 0s) infinite alternate;
+  text-align: start;
 }
-.hello a.tg-link:hover { color: var(--link); border-color: var(--link); background: var(--surface); }
-.hello a.tg-link span { font-size: var(--text-s); font-weight: 500; line-height: 1; }
-/* The paper plane's visual weight sits slightly right and low, so nudge it back. */
-.hello a.tg-link svg { display: block; inline-size: .95rem; block-size: .95rem; flex: none; translate: -1.5px 0; }
+.w.right { right: auto; left: calc(50% + 13rem + var(--gap)); }
+.w p { margin: 0; line-height: 1.25; }
+.w .t { font-size: .75rem; font-weight: 700; }
+.w .n { font-size: 3.5rem; font-weight: 700; letter-spacing: -.04em; line-height: 1.05; color: var(--num, inherit); }
+.w .n span { margin-inline-start: .35rem; font-size: .8125rem; letter-spacing: 0; color: var(--fg); }
+.w .n.word { font-size: 2.5rem; }
+.w .f { font-size: .6875rem; font-weight: 500; opacity: .75; }
+.w .foot { display: flex; align-items: center; justify-content: space-between; margin-block-start: auto; }
+.plus { display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; border-radius: 50%; background: var(--dot); color: var(--fg-on-dot); font-size: 1.25rem; line-height: 1; }
+.w-s { inline-size: 9.5rem; block-size: 9.5rem; }
+.w-m { inline-size: 16.5rem; block-size: 8rem; }
+.w-m .top { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; }
+.w-m .n { font-size: 2.5rem; }
+.w-m .side { display: grid; justify-items: end; gap: .625rem; }
+.w-m .foot { justify-content: flex-end; gap: .5rem; }
+.w-l { inline-size: 13.25rem; block-size: 17rem; }
+.w-l .n { font-size: 3.75rem; margin-block: .25rem .5rem; }
+.dots { display: flex; flex-wrap: wrap; gap: 3px; }
+.w-m .dots { inline-size: 6rem; }
+.w-l .dots { margin-block-start: .5rem; }
+.dots i { inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--dot); }
+.dots i.off { opacity: .25; }
+.w { background: var(--bg); color: var(--fg); }
+.w-anatomy { --bg: #17182b; --fg: #fff; --dot: #ffc93c; --fg-on-dot: #17182b; --num: #ffc93c; }
+.w-ielts { --bg: #ffc93c; --fg: #17182b; --dot: #17182b; --fg-on-dot: #ffc93c; }
+.w-stats { --bg: #12372a; --fg: #e9fff1; --dot: #8be0a4; --fg-on-dot: #12372a; --num: #8be0a4; }
+.w-driving { --bg: #ffd9e0; --fg: #6b1a35; --dot: #e5446d; --fg-on-dot: #fff; --num: #e5446d; }
+.w-chem { --bg: #2f55f4; --fg: #fff; --dot: #fff; --fg-on-dot: #2f55f4; }
+.w-bar { --bg: #fff; --fg: #17182b; --dot: #17182b; --fg-on-dot: #fff; border: 1px solid var(--line); }
+
+@keyframes bob {
+  from { transform: rotate(var(--r)) translateY(0); }
+  to { transform: rotate(calc(var(--r) + 1.5deg)) translateY(-9px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w { animation: none; }
+  .btn, .pcopy { transition: none; }
+}
+@media (min-width: 48rem) {
+  body { justify-content: center; }
+  h1 { font-size: 2.375rem; }
+}
+/* Long prompt: start at the top once it is revealed. */
+body.is-open { justify-content: flex-start; }
