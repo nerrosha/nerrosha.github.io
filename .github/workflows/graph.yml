@@ -1,0 +1,36 @@
+name: Update contribution graph
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: contribution-graph
+
+jobs:
+  graph:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Redraw the graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f query='query { user(login: "nerrosha") { contributionsCollection { contributionCalendar {
+            totalContributions weeks { contributionDays { date weekday contributionCount contributionLevel } } } } } }' > "$RUNNER_TEMP/calendar.json"
+          python3 .github/scripts/graph.py < "$RUNNER_TEMP/calendar.json"
+      # A push made with the workflow's own token does not rebuild Pages, so ask for the build.
+      - name: Publish if it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- index.html && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update contribution graph" index.html
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
