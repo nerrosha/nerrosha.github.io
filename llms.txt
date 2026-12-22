@@ -2,7 +2,7 @@
 
 > First-year Data Analysis student at the University of Messina, learning to program by building things.
 
-Site: https://nerrosha.github.io/
+Site: https://nerrosha.com/
 Handle: nerrosha
 
 ## Things I'm building

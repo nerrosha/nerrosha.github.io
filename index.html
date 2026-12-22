@@ -1,33 +1,32 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Daniil’s personal site and social links.">
-  <meta name="theme-color" content="#f4f6fb">
-  <meta property="og:title" content="Daniil Slatinin">
-  <meta property="og:description" content="Find Daniil online.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://nerrosha.github.io/">
-  <meta property="og:image" content="https://nerrosha.github.io/assets/og-card.png?v=2">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Daniil Slatinin in pixel letters above a pixel-art campfire on grass.">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>Daniil Slatinin</title>
-  <link rel="canonical" href="https://nerrosha.github.io/">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=27">
-  <script defer src="pixel-fire.js?v=2"></script>
-  <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniil Slatinin</title>
+<meta name="description" content="First-year Data Analysis student at the University of Messina, learning to program by building things.">
+<meta name="theme-color" content="#fbfbfa">
+<link rel="canonical" href="https://nerrosha.com/">
+<meta property="og:title" content="Daniil Slatinin">
+<meta property="og:description" content="Learning to program by building things.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nerrosha.com/">
+<meta property="og:image" content="https://nerrosha.com/assets/og-card.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Daniil Slatinin, learning to program by building things, above three projects: Codot, Capiamo and Y1 Sync.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=3">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Daniil Slatinin",
     "alternateName": "nerrosha",
-    "url": "https://nerrosha.github.io/",
+    "url": "https://nerrosha.com/",
     "description": "First-year Data Analysis student at the University of Messina, learning to program by building things.",
     "sameAs": [
       "https://github.com/nerrosha",
@@ -38,40 +37,252 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "WebSite", "name": "Daniil Slatinin", "url": "https://nerrosha.com/" }
+  </script>
+<style>
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+}
+:root {
+  color-scheme: light;
+  --paper: #fbfbfa;
+  --ink: #17181c;
+  --muted: #6b6e76;
+  --faint: #9a9da5;
+  --line: #e6e6e3;
+  --gap: 1rem;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: .9375rem/1.55 "Schibsted Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+p, h1, h2, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.layout { display: flex; flex-direction: column; align-items: center; gap: 2.25rem; padding-block: 3.5rem 4rem; }
+.rail { display: contents; }
+.intro, .contact, .gh { width: 100%; max-width: 34rem; padding-inline: 1.25rem; text-align: center; }
+h1 { font-size: .9375rem; font-weight: 600; }
+.statement { margin-top: .875rem; font-size: 1.625rem; line-height: 1.22; letter-spacing: -.018em; font-weight: 500; text-wrap: balance; }
+.statement span { color: var(--faint); }
+.now { margin-top: .875rem; color: var(--muted); font-size: .8125rem; min-height: 1.3rem; }
+.contact { margin-top: -1rem; max-width: 40rem; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.links a { display: block; padding: .3rem .75rem; border: 1px solid var(--line); border-radius: 999px; font-size: .8125rem; text-decoration: none; }
+.links a:hover { border-color: var(--ink); }
+
+/* the row of banners: drifts sideways, bobs a little, holds still under the mouse */
+.work { --h: 22rem; display: flex; align-items: flex-start; gap: 1.5rem; width: 100%; padding-block: .75rem; overflow-x: auto; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+.work::-webkit-scrollbar { display: none; }
+.work article { flex: 0 0 auto; width: var(--w); animation: float 6s ease-in-out infinite; }
+.work article:nth-child(3n + 2) { animation-delay: -2s; }
+.work article:nth-child(3n) { animation-delay: -4s; }
+.work:hover article, .work.paused article { animation-play-state: paused; }
+@keyframes float { 50% { translate: 0 -8px; } }
+.is-codot { --w: calc(var(--h) * 1.08); }
+.is-cap { --w: calc(var(--h) * 1.579); }
+.is-sync { --w: calc(var(--h) * 1.3); }
+
+.stage { height: var(--h); border-radius: 14px; overflow: hidden; }
+.stage picture { display: contents; }
+.stage img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; margin-top: .75rem; font-size: .875rem; }
+.caption h2 { font-size: .875rem; font-weight: 600; }
+.caption h2 span { margin-left: .5rem; color: var(--faint); font-weight: 400; }
+.caption a { display: inline-block; padding: .2rem .35rem; margin: -.2rem -.35rem; }
+.caption p { color: var(--muted); }
+
+.stage.codot { position: relative; background: #2f2853; }
+.stage.codot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; cursor: pointer; }
+.stage.codot.started video { visibility: visible; }
+.play { position: absolute; right: .625rem; bottom: .625rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--ink); box-shadow: 0 6px 18px -6px rgb(0 0 0 / 45%); cursor: pointer; }
+.play svg { width: 1.0625rem; height: 1.0625rem; fill: currentColor; }
+.play .pause, .play.playing .go { display: none; }
+.play.playing .pause { display: block; }
+
+.stage.cap { border: 1px solid #e2e6ec; background: #f6f7f9; }
+
+/* black and white with stepped pixel corners, like the app's own panels */
+.stage.sync { --notch: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px));
+  position: relative; isolation: isolate; display: grid; place-items: center; padding: 1.5rem 1.25rem; border-radius: 0; background: #161616; clip-path: var(--notch); }
+.stage.sync::before { content: ""; position: absolute; inset: 4px; z-index: -1; clip-path: var(--notch); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath fill='%23161616' d='M0 0h2v2H0zM4 4h2v2H4z'/%3E%3C/svg%3E") 0 0 / 8px 8px; }
+.stage.sync { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.stage.sync img { width: auto; height: auto; max-width: calc(100% - 10px); max-height: calc(100% - 10px); border: 3px solid #161616; border-radius: 10px; box-shadow: 10px 10px 0 #161616; }
+
+.gh { max-width: 48rem; }
+.gh h2 { font-size: .9375rem; font-weight: 600; }
+.aside { margin-top: .75rem; color: var(--muted); font-size: .8125rem; }
+.cal { margin-top: 1rem; overflow-x: auto; direction: rtl; } /* narrow screens open on the newest weeks */
+.cal svg { display: block; width: 100%; min-width: 36rem; height: auto; direction: ltr; }
+.cal text { font-size: 10px; fill: var(--muted); }
+.cal .l0 { fill: #ebedf0; } .cal .l1 { fill: #9be9a8; } .cal .l2 { fill: #40c463; } .cal .l3 { fill: #30a14e; } .cal .l4 { fill: #216e39; }
+
+@media (max-width: 39.99rem) {
+  .layout { padding-block: 2.5rem 3rem; }
+  .work { gap: 1rem; padding-inline: 1.25rem; }
+  .is-codot { --w: calc(var(--h) * .66); }
+  .play { right: .375rem; bottom: .375rem; width: 2rem; height: 2rem; }
+  .play svg { width: .875rem; height: .875rem; }
+  .is-cap { --w: calc(var(--h) * .65); }
+  .is-sync { --w: calc(var(--h) * .95); }
+}
+@media (prefers-reduced-motion: reduce) { .work article { animation: none; } }
+</style>
 </head>
 <body>
-  <main class="page">
-    <h1><span class="sr-only">Daniil Slatinin</span><svg class="pixel" style="--w:77;--h:9" viewBox="0 0 77 9" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h5v1h-5zM0 1h2v1h-2zM4 1h2v1h-2zM0 2h2v1h-2zM5 2h2v1h-2zM0 3h2v1h-2zM5 3h2v1h-2zM0 4h2v1h-2zM5 4h2v1h-2zM0 5h2v1h-2zM5 5h2v1h-2zM0 6h2v1h-2zM5 6h2v1h-2zM0 7h2v1h-2zM4 7h2v1h-2zM0 8h5v1h-5zM9 3h4v1h-4zM12 4h2v1h-2zM9 5h5v1h-5zM8 6h2v1h-2zM12 6h2v1h-2zM8 7h2v1h-2zM12 7h2v1h-2zM9 8h5v1h-5zM15 3h5v1h-5zM15 4h2v1h-2zM19 4h2v1h-2zM15 5h2v1h-2zM19 5h2v1h-2zM15 6h2v1h-2zM19 6h2v1h-2zM15 7h2v1h-2zM19 7h2v1h-2zM15 8h2v1h-2zM19 8h2v1h-2zM22 3h2v1h-2zM22 4h2v1h-2zM22 5h2v1h-2zM22 6h2v1h-2zM22 7h2v1h-2zM22 8h2v1h-2zM25 3h2v1h-2zM25 4h2v1h-2zM25 5h2v1h-2zM25 6h2v1h-2zM25 7h2v1h-2zM25 8h2v1h-2zM28 0h2v1h-2zM28 1h2v1h-2zM28 2h2v1h-2zM28 3h2v1h-2zM28 4h2v1h-2zM28 5h2v1h-2zM28 6h2v1h-2zM28 7h2v1h-2zM28 8h2v1h-2zM36 0h4v1h-4zM35 1h2v1h-2zM39 1h2v1h-2zM35 2h2v1h-2zM35 3h2v1h-2zM36 4h4v1h-4zM39 5h2v1h-2zM39 6h2v1h-2zM35 7h2v1h-2zM39 7h2v1h-2zM36 8h4v1h-4zM42 0h2v1h-2zM42 1h2v1h-2zM42 2h2v1h-2zM42 3h2v1h-2zM42 4h2v1h-2zM42 5h2v1h-2zM42 6h2v1h-2zM42 7h2v1h-2zM42 8h2v1h-2zM46 3h4v1h-4zM49 4h2v1h-2zM46 5h5v1h-5zM45 6h2v1h-2zM49 6h2v1h-2zM45 7h2v1h-2zM49 7h2v1h-2zM46 8h5v1h-5zM53 1h2v1h-2zM53 2h2v1h-2zM52 3h5v1h-5zM53 4h2v1h-2zM53 5h2v1h-2zM53 6h2v1h-2zM53 7h2v1h-2zM54 8h3v1h-3zM58 3h2v1h-2zM58 4h2v1h-2zM58 5h2v1h-2zM58 6h2v1h-2zM58 7h2v1h-2zM58 8h2v1h-2zM61 3h5v1h-5zM61 4h2v1h-2zM65 4h2v1h-2zM61 5h2v1h-2zM65 5h2v1h-2zM61 6h2v1h-2zM65 6h2v1h-2zM61 7h2v1h-2zM65 7h2v1h-2zM61 8h2v1h-2zM65 8h2v1h-2zM68 3h2v1h-2zM68 4h2v1h-2zM68 5h2v1h-2zM68 6h2v1h-2zM68 7h2v1h-2zM68 8h2v1h-2zM71 3h5v1h-5zM71 4h2v1h-2zM75 4h2v1h-2zM71 5h2v1h-2zM75 5h2v1h-2zM71 6h2v1h-2zM75 6h2v1h-2zM71 7h2v1h-2zM75 7h2v1h-2zM71 8h2v1h-2zM75 8h2v1h-2z"/><path class="spark" d="M22 0h2v1h-2zM22 1h2v1h-2zM25 0h2v1h-2zM25 1h2v1h-2zM58 0h2v1h-2zM58 1h2v1h-2zM68 0h2v1h-2zM68 1h2v1h-2z"/></svg></h1>
-    <p class="bio">I’m a first-year Data Analysis student at the University of Messina, learning to program by building things.</p>
-
-    <h2>Things I’m building</h2>
-    <div class="project">
-      <h3><img class="lockup" src="assets/capiamo-lockup.svg" alt="Capiamo" width="147" height="34"><span class="status">in progress</span></h3>
-      <p>Turns lecture notes and PDFs into interactive exam practice.</p>
-    </div>
-    <div class="project">
-      <h3><img class="icon" src="assets/codot-icon.png" alt="" width="24" height="24"><a href="https://t.me/kodotmentor_bot">Codot</a></h3>
-      <p>A Telegram bot that teaches Python to beginners.</p>
+<div class="layout">
+  <div class="rail">
+    <div class="intro">
+      <h1>Daniil Slatinin</h1>
+      <p class="statement">First-year Data Analysis student at the University of Messina, <span>learning to program by building things.</span></p>
+      <p class="now"></p>
     </div>
 
-    <h2>Side quest</h2>
-    <p><a href="https://github.com/nerrosha/y1-sync">Y1 Sync</a>: a Mac app that syncs music to an Innioasis Y1 MP3 player and tidies what’s already on it.</p>
-
-    <h2>Say hello</h2>
-    <ul class="socials">
-      <li><a href="https://www.instagram.com/nerrosha/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor"/></svg><span>Instagram</span></a></li>
-      <li><a href="https://x.com/nerrosha" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/daniilslatinin/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13M7.12 20.45H3.55V9h3.57z"/></svg><span>LinkedIn</span></a></li>
-      <li><a href="https://github.com/nerrosha" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span>GitHub</span></a></li>
-    </ul>
-    <p class="hello">For the quickest reply, message me on <span class="nowrap"><a class="tg-link" href="https://t.me/nerrosha" title="Telegram: @nerrosha"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.94 4.3 18.9 19.1c-.23 1.02-.83 1.27-1.68.79l-4.65-3.43-2.24 2.16c-.25.25-.46.46-.94.46l.33-4.74 8.62-7.79c.37-.33-.08-.52-.58-.19L6.1 13.72l-4.6-1.44c-1-.31-1.02-1 .21-1.48l17.98-6.93c.83-.31 1.56.19 1.25 2.43z"/></svg><span>Telegram</span></a></span>, or follow what I’m building in my <span class="nowrap"><a class="tg-link" href="https://t.me/heynerrosha" title="Telegram channel: @heynerrosha"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.94 4.3 18.9 19.1c-.23 1.02-.83 1.27-1.68.79l-4.65-3.43-2.24 2.16c-.25.25-.46.46-.94.46l.33-4.74 8.62-7.79c.37-.33-.08-.52-.58-.19L6.1 13.72l-4.6-1.44c-1-.31-1.02-1 .21-1.48l17.98-6.93c.83-.31 1.56.19 1.25 2.43z"/></svg><span>Telegram channel</span></a></span>.</p>
-  </main>
-  <div class="camp">
-    <p class="camp-hint" aria-hidden="true">tap the fire</p>
-    <button class="campfire" type="button" aria-label="Blow out the campfire" title="Click on it" hidden>
-      <canvas width="24" height="24" aria-hidden="true"></canvas>
-    </button>
-    <div class="camp-ground" aria-hidden="true"></div>
+    <div class="contact">
+      <ul class="links">
+        <li><a href="https://t.me/nerrosha">Telegram</a></li>
+        <li><a href="https://t.me/heynerrosha">Telegram channel</a></li>
+        <li><a href="https://x.com/nerrosha">X</a></li>
+        <li><a href="https://www.instagram.com/nerrosha/">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/in/daniilslatinin/">LinkedIn</a></li>
+        <li><a href="https://github.com/nerrosha">GitHub</a></li>
+      </ul>
+    </div>
   </div>
+
+  <main class="work">
+    <article class="is-codot">
+      <div class="stage codot">
+        <picture>
+          <source media="(max-width: 39.99rem)" srcset="assets/work/codot-banner-phone.jpg" width="1320" height="2000">
+          <img src="assets/work/codot-banner.jpg" width="1620" height="1500" alt="Codot in Telegram: a task built by tapping code buttons">
+        </picture>
+        <video src="assets/work/codot.mp4" muted playsinline preload="none" aria-label="Screen recording of Codot on a phone: pressing Start, picking a language and answering the first task"></video>
+        <button class="play" type="button" aria-label="Watch Codot in action">
+          <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>
+          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>
+        </button>
+      </div>
+      <div class="caption">
+        <h2><a href="https://t.me/kodotmentor_bot">Codot</a><span>on Telegram</span></h2>
+        <p>A Telegram bot that teaches Python to beginners.</p>
+      </div>
+    </article>
+
+    <article class="is-cap">
+      <div class="stage cap">
+        <picture>
+          <source media="(max-width: 39.99rem)" srcset="assets/work/capiamo-phone.png" width="390" height="600">
+          <img src="assets/work/capiamo.png" alt="Capiamo: a lecture note about kinetic energy turned into a practice question" width="1200" height="760">
+        </picture>
+      </div>
+      <div class="caption">
+        <h2>Capiamo<span>in progress</span></h2>
+        <p>Turns lecture notes and PDFs into interactive exam practice.</p>
+      </div>
+    </article>
+
+    <article class="is-sync">
+      <div class="stage sync">
+        <picture>
+          <source media="(max-width: 39.99rem)" srcset="assets/work/y1sync.png" width="528" height="594">
+          <img src="assets/work/y1-window.png" alt="Y1 Sync on a Mac, with 38 tracks ready to copy to the player" width="900" height="708">
+        </picture>
+      </div>
+      <div class="caption">
+        <h2><a href="https://github.com/nerrosha/y1-sync">Y1 Sync</a><span>side quest</span></h2>
+        <p>A Mac app that syncs music to an Innioasis Y1 MP3 player.</p>
+      </div>
+    </article>
+  </main>
+
+  <section class="gh" aria-labelledby="gh-title">
+    <h2 id="gh-title">354 contributions on <a href="https://github.com/nerrosha">GitHub</a> in the last year</h2>
+    <div class="cal">
+      <svg viewBox="0 0 686 104" role="img" aria-label="GitHub contribution graph for the last year">
+        <text x="26" y="9">Jan</text><text x="78" y="9">Feb</text><text x="130" y="9">Mar</text><text x="195" y="9">Apr</text><text x="247" y="9">May</text><text x="312" y="9">Jun</text><text x="364" y="9">Jul</text><text x="416" y="9">Aug</text><text x="481" y="9">Sep</text><text x="533" y="9">Oct</text><text x="585" y="9">Nov</text><text x="650" y="9">Dec</text>
+        <rect class="l0" x="0" y="16" width="10" height="10" rx="2"><title>No contributions on December 21st</title></rect><rect class="l0" x="0" y="29" width="10" height="10" rx="2"><title>No contributions on December 22nd</title></rect><rect class="l0" x="0" y="42" width="10" height="10" rx="2"><title>No contributions on December 23rd</title></rect><rect class="l0" x="0" y="55" width="10" height="10" rx="2"><title>No contributions on December 24th</title></rect><rect class="l0" x="0" y="68" width="10" height="10" rx="2"><title>No contributions on December 25th</title></rect><rect class="l0" x="0" y="81" width="10" height="10" rx="2"><title>No contributions on December 26th</title></rect><rect class="l0" x="0" y="94" width="10" height="10" rx="2"><title>No contributions on December 27th</title></rect><rect class="l0" x="13" y="16" width="10" height="10" rx="2"><title>No contributions on December 28th</title></rect><rect class="l0" x="13" y="29" width="10" height="10" rx="2"><title>No contributions on December 29th</title></rect><rect class="l0" x="13" y="42" width="10" height="10" rx="2"><title>No contributions on December 30th</title></rect><rect class="l0" x="13" y="55" width="10" height="10" rx="2"><title>No contributions on December 31st</title></rect><rect class="l0" x="13" y="68" width="10" height="10" rx="2"><title>No contributions on January 1st</title></rect><rect class="l0" x="13" y="81" width="10" height="10" rx="2"><title>No contributions on January 2nd</title></rect><rect class="l0" x="13" y="94" width="10" height="10" rx="2"><title>No contributions on January 3rd</title></rect><rect class="l0" x="26" y="16" width="10" height="10" rx="2"><title>No contributions on January 4th</title></rect><rect class="l0" x="26" y="29" width="10" height="10" rx="2"><title>No contributions on January 5th</title></rect><rect class="l0" x="26" y="42" width="10" height="10" rx="2"><title>No contributions on January 6th</title></rect><rect class="l0" x="26" y="55" width="10" height="10" rx="2"><title>No contributions on January 7th</title></rect><rect class="l0" x="26" y="68" width="10" height="10" rx="2"><title>No contributions on January 8th</title></rect><rect class="l0" x="26" y="81" width="10" height="10" rx="2"><title>No contributions on January 9th</title></rect><rect class="l0" x="26" y="94" width="10" height="10" rx="2"><title>No contributions on January 10th</title></rect><rect class="l0" x="39" y="16" width="10" height="10" rx="2"><title>No contributions on January 11th</title></rect><rect class="l0" x="39" y="29" width="10" height="10" rx="2"><title>No contributions on January 12th</title></rect><rect class="l0" x="39" y="42" width="10" height="10" rx="2"><title>No contributions on January 13th</title></rect><rect class="l0" x="39" y="55" width="10" height="10" rx="2"><title>No contributions on January 14th</title></rect><rect class="l0" x="39" y="68" width="10" height="10" rx="2"><title>No contributions on January 15th</title></rect><rect class="l0" x="39" y="81" width="10" height="10" rx="2"><title>No contributions on January 16th</title></rect><rect class="l0" x="39" y="94" width="10" height="10" rx="2"><title>No contributions on January 17th</title></rect><rect class="l0" x="52" y="16" width="10" height="10" rx="2"><title>No contributions on January 18th</title></rect><rect class="l0" x="52" y="29" width="10" height="10" rx="2"><title>No contributions on January 19th</title></rect><rect class="l0" x="52" y="42" width="10" height="10" rx="2"><title>No contributions on January 20th</title></rect><rect class="l0" x="52" y="55" width="10" height="10" rx="2"><title>No contributions on January 21st</title></rect><rect class="l0" x="52" y="68" width="10" height="10" rx="2"><title>No contributions on January 22nd</title></rect><rect class="l0" x="52" y="81" width="10" height="10" rx="2"><title>No contributions on January 23rd</title></rect><rect class="l0" x="52" y="94" width="10" height="10" rx="2"><title>No contributions on January 24th</title></rect><rect class="l0" x="65" y="16" width="10" height="10" rx="2"><title>No contributions on January 25th</title></rect><rect class="l0" x="65" y="29" width="10" height="10" rx="2"><title>No contributions on January 26th</title></rect><rect class="l0" x="65" y="42" width="10" height="10" rx="2"><title>No contributions on January 27th</title></rect><rect class="l0" x="65" y="55" width="10" height="10" rx="2"><title>No contributions on January 28th</title></rect><rect class="l0" x="65" y="68" width="10" height="10" rx="2"><title>No contributions on January 29th</title></rect><rect class="l0" x="65" y="81" width="10" height="10" rx="2"><title>No contributions on January 30th</title></rect><rect class="l0" x="65" y="94" width="10" height="10" rx="2"><title>No contributions on January 31st</title></rect><rect class="l0" x="78" y="16" width="10" height="10" rx="2"><title>No contributions on February 1st</title></rect><rect class="l0" x="78" y="29" width="10" height="10" rx="2"><title>No contributions on February 2nd</title></rect><rect class="l0" x="78" y="42" width="10" height="10" rx="2"><title>No contributions on February 3rd</title></rect><rect class="l0" x="78" y="55" width="10" height="10" rx="2"><title>No contributions on February 4th</title></rect><rect class="l0" x="78" y="68" width="10" height="10" rx="2"><title>No contributions on February 5th</title></rect><rect class="l0" x="78" y="81" width="10" height="10" rx="2"><title>No contributions on February 6th</title></rect><rect class="l0" x="78" y="94" width="10" height="10" rx="2"><title>No contributions on February 7th</title></rect><rect class="l0" x="91" y="16" width="10" height="10" rx="2"><title>No contributions on February 8th</title></rect><rect class="l0" x="91" y="29" width="10" height="10" rx="2"><title>No contributions on February 9th</title></rect><rect class="l0" x="91" y="42" width="10" height="10" rx="2"><title>No contributions on February 10th</title></rect><rect class="l0" x="91" y="55" width="10" height="10" rx="2"><title>No contributions on February 11th</title></rect><rect class="l0" x="91" y="68" width="10" height="10" rx="2"><title>No contributions on February 12th</title></rect><rect class="l0" x="91" y="81" width="10" height="10" rx="2"><title>No contributions on February 13th</title></rect><rect class="l0" x="91" y="94" width="10" height="10" rx="2"><title>No contributions on February 14th</title></rect><rect class="l0" x="104" y="16" width="10" height="10" rx="2"><title>No contributions on February 15th</title></rect><rect class="l0" x="104" y="29" width="10" height="10" rx="2"><title>No contributions on February 16th</title></rect><rect class="l0" x="104" y="42" width="10" height="10" rx="2"><title>No contributions on February 17th</title></rect><rect class="l0" x="104" y="55" width="10" height="10" rx="2"><title>No contributions on February 18th</title></rect><rect class="l0" x="104" y="68" width="10" height="10" rx="2"><title>No contributions on February 19th</title></rect><rect class="l0" x="104" y="81" width="10" height="10" rx="2"><title>No contributions on February 20th</title></rect><rect class="l0" x="104" y="94" width="10" height="10" rx="2"><title>No contributions on February 21st</title></rect><rect class="l0" x="117" y="16" width="10" height="10" rx="2"><title>No contributions on February 22nd</title></rect><rect class="l0" x="117" y="29" width="10" height="10" rx="2"><title>No contributions on February 23rd</title></rect><rect class="l0" x="117" y="42" width="10" height="10" rx="2"><title>No contributions on February 24th</title></rect><rect class="l0" x="117" y="55" width="10" height="10" rx="2"><title>No contributions on February 25th</title></rect><rect class="l0" x="117" y="68" width="10" height="10" rx="2"><title>No contributions on February 26th</title></rect><rect class="l0" x="117" y="81" width="10" height="10" rx="2"><title>No contributions on February 27th</title></rect><rect class="l0" x="117" y="94" width="10" height="10" rx="2"><title>No contributions on February 28th</title></rect><rect class="l0" x="130" y="16" width="10" height="10" rx="2"><title>No contributions on March 1st</title></rect><rect class="l0" x="130" y="29" width="10" height="10" rx="2"><title>No contributions on March 2nd</title></rect><rect class="l0" x="130" y="42" width="10" height="10" rx="2"><title>No contributions on March 3rd</title></rect><rect class="l0" x="130" y="55" width="10" height="10" rx="2"><title>No contributions on March 4th</title></rect><rect class="l0" x="130" y="68" width="10" height="10" rx="2"><title>No contributions on March 5th</title></rect><rect class="l0" x="130" y="81" width="10" height="10" rx="2"><title>No contributions on March 6th</title></rect><rect class="l0" x="130" y="94" width="10" height="10" rx="2"><title>No contributions on March 7th</title></rect><rect class="l0" x="143" y="16" width="10" height="10" rx="2"><title>No contributions on March 8th</title></rect><rect class="l0" x="143" y="29" width="10" height="10" rx="2"><title>No contributions on March 9th</title></rect><rect class="l0" x="143" y="42" width="10" height="10" rx="2"><title>No contributions on March 10th</title></rect><rect class="l0" x="143" y="55" width="10" height="10" rx="2"><title>No contributions on March 11th</title></rect><rect class="l0" x="143" y="68" width="10" height="10" rx="2"><title>No contributions on March 12th</title></rect><rect class="l0" x="143" y="81" width="10" height="10" rx="2"><title>No contributions on March 13th</title></rect><rect class="l0" x="143" y="94" width="10" height="10" rx="2"><title>No contributions on March 14th</title></rect><rect class="l0" x="156" y="16" width="10" height="10" rx="2"><title>No contributions on March 15th</title></rect><rect class="l0" x="156" y="29" width="10" height="10" rx="2"><title>No contributions on March 16th</title></rect><rect class="l0" x="156" y="42" width="10" height="10" rx="2"><title>No contributions on March 17th</title></rect><rect class="l0" x="156" y="55" width="10" height="10" rx="2"><title>No contributions on March 18th</title></rect><rect class="l0" x="156" y="68" width="10" height="10" rx="2"><title>No contributions on March 19th</title></rect><rect class="l0" x="156" y="81" width="10" height="10" rx="2"><title>No contributions on March 20th</title></rect><rect class="l0" x="156" y="94" width="10" height="10" rx="2"><title>No contributions on March 21st</title></rect><rect class="l0" x="169" y="16" width="10" height="10" rx="2"><title>No contributions on March 22nd</title></rect><rect class="l0" x="169" y="29" width="10" height="10" rx="2"><title>No contributions on March 23rd</title></rect><rect class="l0" x="169" y="42" width="10" height="10" rx="2"><title>No contributions on March 24th</title></rect><rect class="l0" x="169" y="55" width="10" height="10" rx="2"><title>No contributions on March 25th</title></rect><rect class="l0" x="169" y="68" width="10" height="10" rx="2"><title>No contributions on March 26th</title></rect><rect class="l0" x="169" y="81" width="10" height="10" rx="2"><title>No contributions on March 27th</title></rect><rect class="l0" x="169" y="94" width="10" height="10" rx="2"><title>No contributions on March 28th</title></rect><rect class="l0" x="182" y="16" width="10" height="10" rx="2"><title>No contributions on March 29th</title></rect><rect class="l0" x="182" y="29" width="10" height="10" rx="2"><title>No contributions on March 30th</title></rect><rect class="l0" x="182" y="42" width="10" height="10" rx="2"><title>No contributions on March 31st</title></rect><rect class="l0" x="182" y="55" width="10" height="10" rx="2"><title>No contributions on April 1st</title></rect><rect class="l0" x="182" y="68" width="10" height="10" rx="2"><title>No contributions on April 2nd</title></rect><rect class="l0" x="182" y="81" width="10" height="10" rx="2"><title>No contributions on April 3rd</title></rect><rect class="l0" x="182" y="94" width="10" height="10" rx="2"><title>No contributions on April 4th</title></rect><rect class="l0" x="195" y="16" width="10" height="10" rx="2"><title>No contributions on April 5th</title></rect><rect class="l0" x="195" y="29" width="10" height="10" rx="2"><title>No contributions on April 6th</title></rect><rect class="l0" x="195" y="42" width="10" height="10" rx="2"><title>No contributions on April 7th</title></rect><rect class="l0" x="195" y="55" width="10" height="10" rx="2"><title>No contributions on April 8th</title></rect><rect class="l0" x="195" y="68" width="10" height="10" rx="2"><title>No contributions on April 9th</title></rect><rect class="l0" x="195" y="81" width="10" height="10" rx="2"><title>No contributions on April 10th</title></rect><rect class="l0" x="195" y="94" width="10" height="10" rx="2"><title>No contributions on April 11th</title></rect><rect class="l0" x="208" y="16" width="10" height="10" rx="2"><title>No contributions on April 12th</title></rect><rect class="l1" x="208" y="29" width="10" height="10" rx="2"><title>5 contributions on April 13th</title></rect><rect class="l0" x="208" y="42" width="10" height="10" rx="2"><title>No contributions on April 14th</title></rect><rect class="l0" x="208" y="55" width="10" height="10" rx="2"><title>No contributions on April 15th</title></rect><rect class="l0" x="208" y="68" width="10" height="10" rx="2"><title>No contributions on April 16th</title></rect><rect class="l0" x="208" y="81" width="10" height="10" rx="2"><title>No contributions on April 17th</title></rect><rect class="l0" x="208" y="94" width="10" height="10" rx="2"><title>No contributions on April 18th</title></rect><rect class="l0" x="221" y="16" width="10" height="10" rx="2"><title>No contributions on April 19th</title></rect><rect class="l0" x="221" y="29" width="10" height="10" rx="2"><title>No contributions on April 20th</title></rect><rect class="l0" x="221" y="42" width="10" height="10" rx="2"><title>No contributions on April 21st</title></rect><rect class="l0" x="221" y="55" width="10" height="10" rx="2"><title>No contributions on April 22nd</title></rect><rect class="l0" x="221" y="68" width="10" height="10" rx="2"><title>No contributions on April 23rd</title></rect><rect class="l0" x="221" y="81" width="10" height="10" rx="2"><title>No contributions on April 24th</title></rect><rect class="l0" x="221" y="94" width="10" height="10" rx="2"><title>No contributions on April 25th</title></rect><rect class="l0" x="234" y="16" width="10" height="10" rx="2"><title>No contributions on April 26th</title></rect><rect class="l0" x="234" y="29" width="10" height="10" rx="2"><title>No contributions on April 27th</title></rect><rect class="l0" x="234" y="42" width="10" height="10" rx="2"><title>No contributions on April 28th</title></rect><rect class="l0" x="234" y="55" width="10" height="10" rx="2"><title>No contributions on April 29th</title></rect><rect class="l0" x="234" y="68" width="10" height="10" rx="2"><title>No contributions on April 30th</title></rect><rect class="l0" x="234" y="81" width="10" height="10" rx="2"><title>No contributions on May 1st</title></rect><rect class="l0" x="234" y="94" width="10" height="10" rx="2"><title>No contributions on May 2nd</title></rect><rect class="l0" x="247" y="16" width="10" height="10" rx="2"><title>No contributions on May 3rd</title></rect><rect class="l0" x="247" y="29" width="10" height="10" rx="2"><title>No contributions on May 4th</title></rect><rect class="l0" x="247" y="42" width="10" height="10" rx="2"><title>No contributions on May 5th</title></rect><rect class="l0" x="247" y="55" width="10" height="10" rx="2"><title>No contributions on May 6th</title></rect><rect class="l0" x="247" y="68" width="10" height="10" rx="2"><title>No contributions on May 7th</title></rect><rect class="l0" x="247" y="81" width="10" height="10" rx="2"><title>No contributions on May 8th</title></rect><rect class="l0" x="247" y="94" width="10" height="10" rx="2"><title>No contributions on May 9th</title></rect><rect class="l0" x="260" y="16" width="10" height="10" rx="2"><title>No contributions on May 10th</title></rect><rect class="l0" x="260" y="29" width="10" height="10" rx="2"><title>No contributions on May 11th</title></rect><rect class="l0" x="260" y="42" width="10" height="10" rx="2"><title>No contributions on May 12th</title></rect><rect class="l0" x="260" y="55" width="10" height="10" rx="2"><title>No contributions on May 13th</title></rect><rect class="l0" x="260" y="68" width="10" height="10" rx="2"><title>No contributions on May 14th</title></rect><rect class="l0" x="260" y="81" width="10" height="10" rx="2"><title>No contributions on May 15th</title></rect><rect class="l0" x="260" y="94" width="10" height="10" rx="2"><title>No contributions on May 16th</title></rect><rect class="l0" x="273" y="16" width="10" height="10" rx="2"><title>No contributions on May 17th</title></rect><rect class="l0" x="273" y="29" width="10" height="10" rx="2"><title>No contributions on May 18th</title></rect><rect class="l0" x="273" y="42" width="10" height="10" rx="2"><title>No contributions on May 19th</title></rect><rect class="l0" x="273" y="55" width="10" height="10" rx="2"><title>No contributions on May 20th</title></rect><rect class="l0" x="273" y="68" width="10" height="10" rx="2"><title>No contributions on May 21st</title></rect><rect class="l0" x="273" y="81" width="10" height="10" rx="2"><title>No contributions on May 22nd</title></rect><rect class="l0" x="273" y="94" width="10" height="10" rx="2"><title>No contributions on May 23rd</title></rect><rect class="l0" x="286" y="16" width="10" height="10" rx="2"><title>No contributions on May 24th</title></rect><rect class="l0" x="286" y="29" width="10" height="10" rx="2"><title>No contributions on May 25th</title></rect><rect class="l0" x="286" y="42" width="10" height="10" rx="2"><title>No contributions on May 26th</title></rect><rect class="l0" x="286" y="55" width="10" height="10" rx="2"><title>No contributions on May 27th</title></rect><rect class="l0" x="286" y="68" width="10" height="10" rx="2"><title>No contributions on May 28th</title></rect><rect class="l0" x="286" y="81" width="10" height="10" rx="2"><title>No contributions on May 29th</title></rect><rect class="l0" x="286" y="94" width="10" height="10" rx="2"><title>No contributions on May 30th</title></rect><rect class="l0" x="299" y="16" width="10" height="10" rx="2"><title>No contributions on May 31st</title></rect><rect class="l0" x="299" y="29" width="10" height="10" rx="2"><title>No contributions on June 1st</title></rect><rect class="l0" x="299" y="42" width="10" height="10" rx="2"><title>No contributions on June 2nd</title></rect><rect class="l0" x="299" y="55" width="10" height="10" rx="2"><title>No contributions on June 3rd</title></rect><rect class="l0" x="299" y="68" width="10" height="10" rx="2"><title>No contributions on June 4th</title></rect><rect class="l0" x="299" y="81" width="10" height="10" rx="2"><title>No contributions on June 5th</title></rect><rect class="l0" x="299" y="94" width="10" height="10" rx="2"><title>No contributions on June 6th</title></rect><rect class="l0" x="312" y="16" width="10" height="10" rx="2"><title>No contributions on June 7th</title></rect><rect class="l0" x="312" y="29" width="10" height="10" rx="2"><title>No contributions on June 8th</title></rect><rect class="l0" x="312" y="42" width="10" height="10" rx="2"><title>No contributions on June 9th</title></rect><rect class="l0" x="312" y="55" width="10" height="10" rx="2"><title>No contributions on June 10th</title></rect><rect class="l0" x="312" y="68" width="10" height="10" rx="2"><title>No contributions on June 11th</title></rect><rect class="l0" x="312" y="81" width="10" height="10" rx="2"><title>No contributions on June 12th</title></rect><rect class="l0" x="312" y="94" width="10" height="10" rx="2"><title>No contributions on June 13th</title></rect><rect class="l0" x="325" y="16" width="10" height="10" rx="2"><title>No contributions on June 14th</title></rect><rect class="l0" x="325" y="29" width="10" height="10" rx="2"><title>No contributions on June 15th</title></rect><rect class="l0" x="325" y="42" width="10" height="10" rx="2"><title>No contributions on June 16th</title></rect><rect class="l0" x="325" y="55" width="10" height="10" rx="2"><title>No contributions on June 17th</title></rect><rect class="l0" x="325" y="68" width="10" height="10" rx="2"><title>No contributions on June 18th</title></rect><rect class="l0" x="325" y="81" width="10" height="10" rx="2"><title>No contributions on June 19th</title></rect><rect class="l0" x="325" y="94" width="10" height="10" rx="2"><title>No contributions on June 20th</title></rect><rect class="l0" x="338" y="16" width="10" height="10" rx="2"><title>No contributions on June 21st</title></rect><rect class="l0" x="338" y="29" width="10" height="10" rx="2"><title>No contributions on June 22nd</title></rect><rect class="l0" x="338" y="42" width="10" height="10" rx="2"><title>No contributions on June 23rd</title></rect><rect class="l0" x="338" y="55" width="10" height="10" rx="2"><title>No contributions on June 24th</title></rect><rect class="l0" x="338" y="68" width="10" height="10" rx="2"><title>No contributions on June 25th</title></rect><rect class="l0" x="338" y="81" width="10" height="10" rx="2"><title>No contributions on June 26th</title></rect><rect class="l0" x="338" y="94" width="10" height="10" rx="2"><title>No contributions on June 27th</title></rect><rect class="l0" x="351" y="16" width="10" height="10" rx="2"><title>No contributions on June 28th</title></rect><rect class="l0" x="351" y="29" width="10" height="10" rx="2"><title>No contributions on June 29th</title></rect><rect class="l0" x="351" y="42" width="10" height="10" rx="2"><title>No contributions on June 30th</title></rect><rect class="l0" x="351" y="55" width="10" height="10" rx="2"><title>No contributions on July 1st</title></rect><rect class="l0" x="351" y="68" width="10" height="10" rx="2"><title>No contributions on July 2nd</title></rect><rect class="l0" x="351" y="81" width="10" height="10" rx="2"><title>No contributions on July 3rd</title></rect><rect class="l0" x="351" y="94" width="10" height="10" rx="2"><title>No contributions on July 4th</title></rect><rect class="l0" x="364" y="16" width="10" height="10" rx="2"><title>No contributions on July 5th</title></rect><rect class="l0" x="364" y="29" width="10" height="10" rx="2"><title>No contributions on July 6th</title></rect><rect class="l0" x="364" y="42" width="10" height="10" rx="2"><title>No contributions on July 7th</title></rect><rect class="l0" x="364" y="55" width="10" height="10" rx="2"><title>No contributions on July 8th</title></rect><rect class="l0" x="364" y="68" width="10" height="10" rx="2"><title>No contributions on July 9th</title></rect><rect class="l0" x="364" y="81" width="10" height="10" rx="2"><title>No contributions on July 10th</title></rect><rect class="l0" x="364" y="94" width="10" height="10" rx="2"><title>No contributions on July 11th</title></rect><rect class="l0" x="377" y="16" width="10" height="10" rx="2"><title>No contributions on July 12th</title></rect><rect class="l0" x="377" y="29" width="10" height="10" rx="2"><title>No contributions on July 13th</title></rect><rect class="l0" x="377" y="42" width="10" height="10" rx="2"><title>No contributions on July 14th</title></rect><rect class="l0" x="377" y="55" width="10" height="10" rx="2"><title>No contributions on July 15th</title></rect><rect class="l0" x="377" y="68" width="10" height="10" rx="2"><title>No contributions on July 16th</title></rect><rect class="l0" x="377" y="81" width="10" height="10" rx="2"><title>No contributions on July 17th</title></rect><rect class="l0" x="377" y="94" width="10" height="10" rx="2"><title>No contributions on July 18th</title></rect><rect class="l0" x="390" y="16" width="10" height="10" rx="2"><title>No contributions on July 19th</title></rect><rect class="l0" x="390" y="29" width="10" height="10" rx="2"><title>No contributions on July 20th</title></rect><rect class="l0" x="390" y="42" width="10" height="10" rx="2"><title>No contributions on July 21st</title></rect><rect class="l0" x="390" y="55" width="10" height="10" rx="2"><title>No contributions on July 22nd</title></rect><rect class="l0" x="390" y="68" width="10" height="10" rx="2"><title>No contributions on July 23rd</title></rect><rect class="l0" x="390" y="81" width="10" height="10" rx="2"><title>No contributions on July 24th</title></rect><rect class="l0" x="390" y="94" width="10" height="10" rx="2"><title>No contributions on July 25th</title></rect><rect class="l0" x="403" y="16" width="10" height="10" rx="2"><title>No contributions on July 26th</title></rect><rect class="l0" x="403" y="29" width="10" height="10" rx="2"><title>No contributions on July 27th</title></rect><rect class="l0" x="403" y="42" width="10" height="10" rx="2"><title>No contributions on July 28th</title></rect><rect class="l0" x="403" y="55" width="10" height="10" rx="2"><title>No contributions on July 29th</title></rect><rect class="l0" x="403" y="68" width="10" height="10" rx="2"><title>No contributions on July 30th</title></rect><rect class="l0" x="403" y="81" width="10" height="10" rx="2"><title>No contributions on July 31st</title></rect><rect class="l0" x="403" y="94" width="10" height="10" rx="2"><title>No contributions on August 1st</title></rect><rect class="l0" x="416" y="16" width="10" height="10" rx="2"><title>No contributions on August 2nd</title></rect><rect class="l0" x="416" y="29" width="10" height="10" rx="2"><title>No contributions on August 3rd</title></rect><rect class="l0" x="416" y="42" width="10" height="10" rx="2"><title>No contributions on August 4th</title></rect><rect class="l1" x="416" y="55" width="10" height="10" rx="2"><title>1 contribution on August 5th</title></rect><rect class="l0" x="416" y="68" width="10" height="10" rx="2"><title>No contributions on August 6th</title></rect><rect class="l0" x="416" y="81" width="10" height="10" rx="2"><title>No contributions on August 7th</title></rect><rect class="l0" x="416" y="94" width="10" height="10" rx="2"><title>No contributions on August 8th</title></rect><rect class="l0" x="429" y="16" width="10" height="10" rx="2"><title>No contributions on August 9th</title></rect><rect class="l0" x="429" y="29" width="10" height="10" rx="2"><title>No contributions on August 10th</title></rect><rect class="l0" x="429" y="42" width="10" height="10" rx="2"><title>No contributions on August 11th</title></rect><rect class="l0" x="429" y="55" width="10" height="10" rx="2"><title>No contributions on August 12th</title></rect><rect class="l0" x="429" y="68" width="10" height="10" rx="2"><title>No contributions on August 13th</title></rect><rect class="l0" x="429" y="81" width="10" height="10" rx="2"><title>No contributions on August 14th</title></rect><rect class="l0" x="429" y="94" width="10" height="10" rx="2"><title>No contributions on August 15th</title></rect><rect class="l0" x="442" y="16" width="10" height="10" rx="2"><title>No contributions on August 16th</title></rect><rect class="l0" x="442" y="29" width="10" height="10" rx="2"><title>No contributions on August 17th</title></rect><rect class="l0" x="442" y="42" width="10" height="10" rx="2"><title>No contributions on August 18th</title></rect><rect class="l0" x="442" y="55" width="10" height="10" rx="2"><title>No contributions on August 19th</title></rect><rect class="l0" x="442" y="68" width="10" height="10" rx="2"><title>No contributions on August 20th</title></rect><rect class="l0" x="442" y="81" width="10" height="10" rx="2"><title>No contributions on August 21st</title></rect><rect class="l0" x="442" y="94" width="10" height="10" rx="2"><title>No contributions on August 22nd</title></rect><rect class="l0" x="455" y="16" width="10" height="10" rx="2"><title>No contributions on August 23rd</title></rect><rect class="l0" x="455" y="29" width="10" height="10" rx="2"><title>No contributions on August 24th</title></rect><rect class="l0" x="455" y="42" width="10" height="10" rx="2"><title>No contributions on August 25th</title></rect><rect class="l0" x="455" y="55" width="10" height="10" rx="2"><title>No contributions on August 26th</title></rect><rect class="l0" x="455" y="68" width="10" height="10" rx="2"><title>No contributions on August 27th</title></rect><rect class="l0" x="455" y="81" width="10" height="10" rx="2"><title>No contributions on August 28th</title></rect><rect class="l0" x="455" y="94" width="10" height="10" rx="2"><title>No contributions on August 29th</title></rect><rect class="l0" x="468" y="16" width="10" height="10" rx="2"><title>No contributions on August 30th</title></rect><rect class="l0" x="468" y="29" width="10" height="10" rx="2"><title>No contributions on August 31st</title></rect><rect class="l0" x="468" y="42" width="10" height="10" rx="2"><title>No contributions on September 1st</title></rect><rect class="l0" x="468" y="55" width="10" height="10" rx="2"><title>No contributions on September 2nd</title></rect><rect class="l0" x="468" y="68" width="10" height="10" rx="2"><title>No contributions on September 3rd</title></rect><rect class="l0" x="468" y="81" width="10" height="10" rx="2"><title>No contributions on September 4th</title></rect><rect class="l0" x="468" y="94" width="10" height="10" rx="2"><title>No contributions on September 5th</title></rect><rect class="l0" x="481" y="16" width="10" height="10" rx="2"><title>No contributions on September 6th</title></rect><rect class="l0" x="481" y="29" width="10" height="10" rx="2"><title>No contributions on September 7th</title></rect><rect class="l0" x="481" y="42" width="10" height="10" rx="2"><title>No contributions on September 8th</title></rect><rect class="l0" x="481" y="55" width="10" height="10" rx="2"><title>No contributions on September 9th</title></rect><rect class="l0" x="481" y="68" width="10" height="10" rx="2"><title>No contributions on September 10th</title></rect><rect class="l0" x="481" y="81" width="10" height="10" rx="2"><title>No contributions on September 11th</title></rect><rect class="l0" x="481" y="94" width="10" height="10" rx="2"><title>No contributions on September 12th</title></rect><rect class="l0" x="494" y="16" width="10" height="10" rx="2"><title>No contributions on September 13th</title></rect><rect class="l0" x="494" y="29" width="10" height="10" rx="2"><title>No contributions on September 14th</title></rect><rect class="l0" x="494" y="42" width="10" height="10" rx="2"><title>No contributions on September 15th</title></rect><rect class="l0" x="494" y="55" width="10" height="10" rx="2"><title>No contributions on September 16th</title></rect><rect class="l0" x="494" y="68" width="10" height="10" rx="2"><title>No contributions on September 17th</title></rect><rect class="l0" x="494" y="81" width="10" height="10" rx="2"><title>No contributions on September 18th</title></rect><rect class="l0" x="494" y="94" width="10" height="10" rx="2"><title>No contributions on September 19th</title></rect><rect class="l0" x="507" y="16" width="10" height="10" rx="2"><title>No contributions on September 20th</title></rect><rect class="l0" x="507" y="29" width="10" height="10" rx="2"><title>No contributions on September 21st</title></rect><rect class="l0" x="507" y="42" width="10" height="10" rx="2"><title>No contributions on September 22nd</title></rect><rect class="l0" x="507" y="55" width="10" height="10" rx="2"><title>No contributions on September 23rd</title></rect><rect class="l0" x="507" y="68" width="10" height="10" rx="2"><title>No contributions on September 24th</title></rect><rect class="l0" x="507" y="81" width="10" height="10" rx="2"><title>No contributions on September 25th</title></rect><rect class="l0" x="507" y="94" width="10" height="10" rx="2"><title>No contributions on September 26th</title></rect><rect class="l0" x="520" y="16" width="10" height="10" rx="2"><title>No contributions on September 27th</title></rect><rect class="l0" x="520" y="29" width="10" height="10" rx="2"><title>No contributions on September 28th</title></rect><rect class="l0" x="520" y="42" width="10" height="10" rx="2"><title>No contributions on September 29th</title></rect><rect class="l0" x="520" y="55" width="10" height="10" rx="2"><title>No contributions on September 30th</title></rect><rect class="l0" x="520" y="68" width="10" height="10" rx="2"><title>No contributions on October 1st</title></rect><rect class="l0" x="520" y="81" width="10" height="10" rx="2"><title>No contributions on October 2nd</title></rect><rect class="l0" x="520" y="94" width="10" height="10" rx="2"><title>No contributions on October 3rd</title></rect><rect class="l0" x="533" y="16" width="10" height="10" rx="2"><title>No contributions on October 4th</title></rect><rect class="l0" x="533" y="29" width="10" height="10" rx="2"><title>No contributions on October 5th</title></rect><rect class="l0" x="533" y="42" width="10" height="10" rx="2"><title>No contributions on October 6th</title></rect><rect class="l0" x="533" y="55" width="10" height="10" rx="2"><title>No contributions on October 7th</title></rect><rect class="l0" x="533" y="68" width="10" height="10" rx="2"><title>No contributions on October 8th</title></rect><rect class="l0" x="533" y="81" width="10" height="10" rx="2"><title>No contributions on October 9th</title></rect><rect class="l0" x="533" y="94" width="10" height="10" rx="2"><title>No contributions on October 10th</title></rect><rect class="l0" x="546" y="16" width="10" height="10" rx="2"><title>No contributions on October 11th</title></rect><rect class="l0" x="546" y="29" width="10" height="10" rx="2"><title>No contributions on October 12th</title></rect><rect class="l0" x="546" y="42" width="10" height="10" rx="2"><title>No contributions on October 13th</title></rect><rect class="l1" x="546" y="55" width="10" height="10" rx="2"><title>1 contribution on October 14th</title></rect><rect class="l0" x="546" y="68" width="10" height="10" rx="2"><title>No contributions on October 15th</title></rect><rect class="l0" x="546" y="81" width="10" height="10" rx="2"><title>No contributions on October 16th</title></rect><rect class="l0" x="546" y="94" width="10" height="10" rx="2"><title>No contributions on October 17th</title></rect><rect class="l0" x="559" y="16" width="10" height="10" rx="2"><title>No contributions on October 18th</title></rect><rect class="l0" x="559" y="29" width="10" height="10" rx="2"><title>No contributions on October 19th</title></rect><rect class="l0" x="559" y="42" width="10" height="10" rx="2"><title>No contributions on October 20th</title></rect><rect class="l0" x="559" y="55" width="10" height="10" rx="2"><title>No contributions on October 21st</title></rect><rect class="l0" x="559" y="68" width="10" height="10" rx="2"><title>No contributions on October 22nd</title></rect><rect class="l0" x="559" y="81" width="10" height="10" rx="2"><title>No contributions on October 23rd</title></rect><rect class="l0" x="559" y="94" width="10" height="10" rx="2"><title>No contributions on October 24th</title></rect><rect class="l0" x="572" y="16" width="10" height="10" rx="2"><title>No contributions on October 25th</title></rect><rect class="l0" x="572" y="29" width="10" height="10" rx="2"><title>No contributions on October 26th</title></rect><rect class="l0" x="572" y="42" width="10" height="10" rx="2"><title>No contributions on October 27th</title></rect><rect class="l0" x="572" y="55" width="10" height="10" rx="2"><title>No contributions on October 28th</title></rect><rect class="l0" x="572" y="68" width="10" height="10" rx="2"><title>No contributions on October 29th</title></rect><rect class="l2" x="572" y="81" width="10" height="10" rx="2"><title>22 contributions on October 30th</title></rect><rect class="l0" x="572" y="94" width="10" height="10" rx="2"><title>No contributions on October 31st</title></rect><rect class="l0" x="585" y="16" width="10" height="10" rx="2"><title>No contributions on November 1st</title></rect><rect class="l0" x="585" y="29" width="10" height="10" rx="2"><title>No contributions on November 2nd</title></rect><rect class="l0" x="585" y="42" width="10" height="10" rx="2"><title>No contributions on November 3rd</title></rect><rect class="l0" x="585" y="55" width="10" height="10" rx="2"><title>No contributions on November 4th</title></rect><rect class="l1" x="585" y="68" width="10" height="10" rx="2"><title>3 contributions on November 5th</title></rect><rect class="l1" x="585" y="81" width="10" height="10" rx="2"><title>1 contribution on November 6th</title></rect><rect class="l0" x="585" y="94" width="10" height="10" rx="2"><title>No contributions on November 7th</title></rect><rect class="l1" x="598" y="16" width="10" height="10" rx="2"><title>4 contributions on November 8th</title></rect><rect class="l1" x="598" y="29" width="10" height="10" rx="2"><title>2 contributions on November 9th</title></rect><rect class="l0" x="598" y="42" width="10" height="10" rx="2"><title>No contributions on November 10th</title></rect><rect class="l1" x="598" y="55" width="10" height="10" rx="2"><title>4 contributions on November 11th</title></rect><rect class="l0" x="598" y="68" width="10" height="10" rx="2"><title>No contributions on November 12th</title></rect><rect class="l2" x="598" y="81" width="10" height="10" rx="2"><title>14 contributions on November 13th</title></rect><rect class="l1" x="598" y="94" width="10" height="10" rx="2"><title>5 contributions on November 14th</title></rect><rect class="l0" x="611" y="16" width="10" height="10" rx="2"><title>No contributions on November 15th</title></rect><rect class="l1" x="611" y="29" width="10" height="10" rx="2"><title>2 contributions on November 16th</title></rect><rect class="l0" x="611" y="42" width="10" height="10" rx="2"><title>No contributions on November 17th</title></rect><rect class="l0" x="611" y="55" width="10" height="10" rx="2"><title>No contributions on November 18th</title></rect><rect class="l0" x="611" y="68" width="10" height="10" rx="2"><title>No contributions on November 19th</title></rect><rect class="l0" x="611" y="81" width="10" height="10" rx="2"><title>No contributions on November 20th</title></rect><rect class="l0" x="611" y="94" width="10" height="10" rx="2"><title>No contributions on November 21st</title></rect><rect class="l0" x="624" y="16" width="10" height="10" rx="2"><title>No contributions on November 22nd</title></rect><rect class="l0" x="624" y="29" width="10" height="10" rx="2"><title>No contributions on November 23rd</title></rect><rect class="l0" x="624" y="42" width="10" height="10" rx="2"><title>No contributions on November 24th</title></rect><rect class="l0" x="624" y="55" width="10" height="10" rx="2"><title>No contributions on November 25th</title></rect><rect class="l0" x="624" y="68" width="10" height="10" rx="2"><title>No contributions on November 26th</title></rect><rect class="l0" x="624" y="81" width="10" height="10" rx="2"><title>No contributions on November 27th</title></rect><rect class="l0" x="624" y="94" width="10" height="10" rx="2"><title>No contributions on November 28th</title></rect><rect class="l0" x="637" y="16" width="10" height="10" rx="2"><title>No contributions on November 29th</title></rect><rect class="l0" x="637" y="29" width="10" height="10" rx="2"><title>No contributions on November 30th</title></rect><rect class="l0" x="637" y="42" width="10" height="10" rx="2"><title>No contributions on December 1st</title></rect><rect class="l0" x="637" y="55" width="10" height="10" rx="2"><title>No contributions on December 2nd</title></rect><rect class="l0" x="637" y="68" width="10" height="10" rx="2"><title>No contributions on December 3rd</title></rect><rect class="l0" x="637" y="81" width="10" height="10" rx="2"><title>No contributions on December 4th</title></rect><rect class="l0" x="637" y="94" width="10" height="10" rx="2"><title>No contributions on December 5th</title></rect><rect class="l2" x="650" y="16" width="10" height="10" rx="2"><title>15 contributions on December 6th</title></rect><rect class="l0" x="650" y="29" width="10" height="10" rx="2"><title>No contributions on December 7th</title></rect><rect class="l1" x="650" y="42" width="10" height="10" rx="2"><title>1 contribution on December 8th</title></rect><rect class="l1" x="650" y="55" width="10" height="10" rx="2"><title>4 contributions on December 9th</title></rect><rect class="l1" x="650" y="68" width="10" height="10" rx="2"><title>9 contributions on December 10th</title></rect><rect class="l2" x="650" y="81" width="10" height="10" rx="2"><title>12 contributions on December 11th</title></rect><rect class="l2" x="650" y="94" width="10" height="10" rx="2"><title>22 contributions on December 12th</title></rect><rect class="l1" x="663" y="16" width="10" height="10" rx="2"><title>5 contributions on December 13th</title></rect><rect class="l1" x="663" y="29" width="10" height="10" rx="2"><title>2 contributions on December 14th</title></rect><rect class="l3" x="663" y="42" width="10" height="10" rx="2"><title>24 contributions on December 15th</title></rect><rect class="l2" x="663" y="55" width="10" height="10" rx="2"><title>19 contributions on December 16th</title></rect><rect class="l2" x="663" y="68" width="10" height="10" rx="2"><title>23 contributions on December 17th</title></rect><rect class="l4" x="663" y="81" width="10" height="10" rx="2"><title>47 contributions on December 18th</title></rect><rect class="l4" x="663" y="94" width="10" height="10" rx="2"><title>43 contributions on December 19th</title></rect><rect class="l4" x="676" y="16" width="10" height="10" rx="2"><title>46 contributions on December 20th</title></rect><rect class="l1" x="676" y="29" width="10" height="10" rx="2"><title>10 contributions on December 21st</title></rect><rect class="l1" x="676" y="42" width="10" height="10" rx="2"><title>8 contributions on December 22nd</title></rect>
+      </svg>
+    </div>
+    <p class="aside">The grey part is before git and I were on speaking terms.</p>
+  </section>
+</div>
+<script>
+(() => {
+  const now = document.querySelector(".now");
+  const tick = () => {
+    const d = new Date(), h = d.getHours();
+    const time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    const word = h < 5 || h >= 22 ? "Up late?" : h < 12 ? "Morning." : h < 18 ? "Afternoon." : "Evening.";
+    now.textContent = `${time} where you are. ${word}`;
+  };
+  tick();
+  setInterval(tick, 15000);
+
+  // the row: two more copies of the cards, scrolled slowly and wrapped around
+  const row = document.querySelector(".work"), cards = [...row.children];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!still) {
+    const copies = Math.max(2, Math.ceil(Math.max(screen.width, innerWidth) / 1200));
+    for (let i = 0; i < copies; i++) cards.forEach((card) => {
+      const copy = card.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.querySelectorAll("a, button").forEach((el) => { el.tabIndex = -1; });
+      row.append(copy);
+    });
+  }
+
+  document.querySelectorAll(".stage.codot").forEach((stage) => {
+    const video = stage.querySelector("video"), play = stage.querySelector(".play");
+    const label = () => {
+      play.classList.toggle("playing", !video.paused);
+      play.setAttribute("aria-label", video.paused ? "Watch Codot in action" : "Pause the recording");
+    };
+    const toggle = () => { video.paused ? video.play().catch(() => {}) : video.pause(); };
+    const stop = () => { video.pause(); video.currentTime = 0; stage.classList.remove("started"); }; // back to the banner
+    play.addEventListener("click", toggle); // only the button starts it, not a stray click on the picture
+    video.addEventListener("click", toggle);
+    video.addEventListener("play", () => { if (!video.paused) stage.classList.add("started"); label(); });
+    video.addEventListener("pause", label);
+    video.addEventListener("ended", stop);
+    // walking away ends it, so the row can drift again
+    stage.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") stop(); });
+    stage.addEventListener("focusout", (e) => { if (e.relatedTarget && !stage.contains(e.relatedTarget)) stop(); });
+    document.addEventListener("pointerdown", (e) => { if (!stage.contains(e.target)) stop(); });
+    new IntersectionObserver(([entry]) => { if (entry.intersectionRatio < .5) stop(); }, { threshold: .5 }).observe(stage);
+  });
+
+  if (!still) {
+    let pos = 0, last = 0, hover = false, hold = 0;
+    const mouse = (on) => (e) => { if (e.pointerType === "mouse") hover = on; };
+    row.addEventListener("pointerenter", mouse(true));
+    row.addEventListener("pointerleave", mouse(false));
+    ["touchstart", "touchmove", "touchend", "wheel"].forEach((type) =>
+      row.addEventListener(type, () => { hold = performance.now() + 2500; }, { passive: true }));
+    const frame = (t) => {
+      const step = Math.min(t - last, 50);
+      last = t;
+      const loop = row.children[cards.length].offsetLeft - row.children[0].offsetLeft;
+      const keyed = row.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
+      const stopped = hover || keyed || t < hold || [...row.querySelectorAll("video")].some((v) => !v.paused);
+      row.classList.toggle("paused", stopped);
+      if (stopped) {
+        if (row.scrollLeft >= loop) row.scrollLeft -= loop;
+        pos = row.scrollLeft;
+      } else {
+        pos = (pos + step * 0.04) % loop;
+        row.scrollLeft = pos;
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
 </body>
 </html>
