@@ -105,15 +105,6 @@ h1 { font-size: .9375rem; font-weight: 600; }
 .play .pause, .play.playing .go { display: none; }
 .play.playing .pause { display: block; }
 
-.stage.cap { border: 1px solid #e2e6ec; background: #f6f7f9; }
-
-/* black and white with stepped pixel corners, like the app's own panels */
-.stage.sync { --notch: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px));
-  position: relative; isolation: isolate; display: grid; place-items: center; padding: 1.5rem 1.25rem; border-radius: 0; background: #161616; clip-path: var(--notch); }
-.stage.sync::before { content: ""; position: absolute; inset: 4px; z-index: -1; clip-path: var(--notch); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath fill='%23161616' d='M0 0h2v2H0zM4 4h2v2H4z'/%3E%3C/svg%3E") 0 0 / 8px 8px; }
-.stage.sync { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
-.stage.sync img { width: auto; height: auto; max-width: calc(100% - 10px); max-height: calc(100% - 10px); border: 3px solid #161616; border-radius: 10px; box-shadow: 10px 10px 0 #161616; }
-
 .gh { max-width: 48rem; }
 .gh h2 { font-size: .9375rem; font-weight: 600; }
 .aside { margin-top: .75rem; color: var(--muted); font-size: .8125rem; }
@@ -177,8 +168,8 @@ h1 { font-size: .9375rem; font-weight: 600; }
     <article class="is-cap">
       <div class="stage cap">
         <picture>
-          <source media="(max-width: 39.99rem)" srcset="assets/work/capiamo-phone.png" width="390" height="600">
-          <img src="assets/work/capiamo.png" alt="Capiamo: a lecture note about kinetic energy turned into a practice question" width="1200" height="760">
+          <source media="(max-width: 39.99rem)" srcset="assets/work/capiamo-banner-phone.jpg" width="1144" height="1760">
+          <img src="assets/work/capiamo-banner.jpg" alt="Capiamo on a laptop, a lecture turned into a practice question" width="2780" height="1760">
         </picture>
       </div>
       <div class="caption">
@@ -190,13 +181,13 @@ h1 { font-size: .9375rem; font-weight: 600; }
     <article class="is-sync">
       <div class="stage sync">
         <picture>
-          <source media="(max-width: 39.99rem)" srcset="assets/work/y1sync.png" width="528" height="594">
-          <img src="assets/work/y1-window.png" alt="Y1 Sync on a Mac, with 38 tracks ready to copy to the player" width="900" height="708">
+          <source media="(max-width: 39.99rem)" srcset="assets/work/y1-banner-phone.jpg" width="1672" height="1760">
+          <img src="assets/work/y1-banner.jpg" alt="Y1 Sync on a Mac, reviewing tracks to copy to the player" width="2288" height="1760">
         </picture>
       </div>
       <div class="caption">
         <h2><a href="https://github.com/nerrosha/y1-sync">Y1 Sync</a><span>side quest</span></h2>
-        <p>A Mac app that syncs music to an Innioasis Y1 MP3 player.</p>
+        <p>A Mac app that safely syncs music to an Innioasis Y1 player, with listening stats and library fixes.</p>
       </div>
     </article>
   </main>
